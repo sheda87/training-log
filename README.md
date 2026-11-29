@@ -75,3 +75,15 @@ A fourth plan day for home: jump rope intervals, two 5 lb dumbbells, a bench and
 ## Keyboard and timer (v19)
 - Typing no longer makes the screen jump: renders keep your scroll position, inputs are at least 16 px (no iPhone zoom), the tab bar and timer bar hide while the keyboard is up, and the edited field is gently kept in view.
 - The timer bar has an iridescent border, a big iridescent "Done · save set" button, and the play buttons and "Start timer" links are iridescent so they're easy to find.
+
+## Motion polish (v20)
+- Diagram animations ease out with a small settle, hold each pose 1.3 s, show a faint ghost of the starting pose, a cycle progress line, and a Slow (half speed) button next to Pause.
+- Timer bar slides in, its progress line glides, and it pulses when you reach your goal time.
+- Pop-ups fade and slide up; a set's check button pops when you tick it.
+- All of this is off when your phone's Reduce Motion setting is on.
+
+## Steadier data entry (v21)
+- The layout locks the moment you tap a weight or reps box, so nothing resizes while the keyboard opens.
+- Tapping a set's check no longer redraws the screen or closes the keyboard; the page refreshes after you finish typing.
+- The Return/Next key jumps to the next box, and tapping a box selects its number so you can just type over it.
+- Add set while typing puts the cursor in the new row.

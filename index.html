@@ -239,10 +239,9 @@ html{overflow-anchor:none;scroll-padding-block:90px 140px}
 input,textarea,select,.lbl input,.lbl select,.lbl textarea{scroll-margin-block:90px 140px;font-size:max(16px,1em)}
 .set .fld input{font-size:18px}
 body.kb nav.tabs,body.kb .tbar{display:none}
-body.kb{padding-bottom:calc(45vh)}
+body.kb{padding-bottom:calc(52vh)}
 /* timer stands out */
 .tbar{border:0;padding:14px;background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--irid) border-box;border:3px solid transparent;background-size:auto,300% 100%;box-shadow:0 8px 30px var(--irid-glow),0 6px 24px rgba(0,0,0,.25);gap:8px}
-@media (prefers-reduced-motion:no-preference){.tbar{animation:irid 6s linear infinite}}
 .tbar .tt{font-size:56px;text-align:center}.tbar .tn{text-align:center;font-size:14px}.tbar .tg{text-align:center}
 .tbar .btn.irid{min-height:56px;font-size:20px;border-radius:14px}
 .tbar .row .btn.out,.tbar .row .chip{min-height:44px}
@@ -251,6 +250,20 @@ body.timing main{padding-bottom:290px}
 @media (prefers-reduced-motion:no-preference){.tick.play{animation:irid 4s linear infinite}}
 .exfoot .link.timerlink{background:var(--irid);background-size:300% 100%;color:#111;font-weight:800;border-radius:10px;padding:0 14px;min-height:40px;box-shadow:0 2px 10px var(--irid-glow)}
 @media (prefers-reduced-motion:no-preference){.exfoot .link.timerlink{animation:irid 4s linear infinite}}
+/* motion polish */
+.dga .dtrack{fill:var(--line)}.dga .dprog{fill:var(--accent)}
+.tbar .pb i{transition:width .22s linear}
+@media (prefers-reduced-motion:no-preference){
+ .tbar{animation:irid 6s linear infinite,tin .32s cubic-bezier(.2,.9,.25,1.05) both}
+ .tbar.hit{animation:irid 6s linear infinite,hit .7s cubic-bezier(.2,.9,.25,1.05)}
+ @keyframes tin{from{transform:translateY(40px) scale(.97);opacity:0}}
+ @keyframes hit{35%{transform:scale(1.035)}}
+ .scrim{animation:sfade .22s ease-out both}.panel{animation:sup .32s cubic-bezier(.2,.9,.25,1.02) both}
+ @keyframes sfade{from{opacity:0}}@keyframes sup{from{transform:translateY(36px);opacity:.6}}
+ .tick.pop svg{animation:tpop .34s cubic-bezier(.2,.9,.25,1.4)}
+ @keyframes tpop{0%{transform:scale(.3)}100%{transform:scale(1)}}
+ .tick.pop{animation:tbg .5s ease-out}@keyframes tbg{0%{box-shadow:0 0 0 0 var(--good)}100%{box-shadow:0 0 0 10px transparent}}
+}
 @media (prefers-reduced-motion:no-preference){ .btn,.chip,.tick{transition:background .12s,border-color .12s} }
 [hidden]{display:none!important}
 .landing{min-height:calc(100dvh - 140px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;padding:28px 0 8px}
@@ -646,18 +659,19 @@ function dgAnimView(A){let x0=1e9,x1=-1e9,hh=0,K=[];
   const sc=Math.min(1.7,214/(x1-x0||1),104/(hh||1));A.sc=sc;A.cx=(x0+x1)/2}
 function dgDraw(A,i,j,u,lab){const s=dgAt(A,i,j,u),sc=A.sc,tf=q=>[124+(q[0]-A.cx)*sc,114+(q[1]-s.Gl)*sc];
   return dgFrame(s,tf,sc,0,lab)}
-const DGA={paused:false,raf:0,last:0,clock:0,cache:{}};
+const DGA={slow:false,paused:false,raf:0,last:0,clock:0,cache:{}};
 const dgReduced=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
 function dgGet(id){if(!(id in DGA.cache)){const A=dgAnim(id);if(A)dgAnimView(A);DGA.cache[id]=A}return DGA.cache[id]}
-function dgPhase(A,clock){const H=550,M=950,m=A.seq.length,k=Math.floor(clock/(H+M))%m,t=clock%(H+M),i=A.seq[k],j=A.seq[(k+1)%m];
-  if(t<H)return[i,j,0,A.fr[i].lab];const x=(t-H)/M,e=(1-Math.cos(Math.PI*x))/2;return[i,j,e,A.fr[e<.5?i:j].lab]}
+const dgSpring=x=>{const c=.7,y=x-1;return 1+(c+1)*y*y*y+c*y*y};/* ease-out with a small settle */
+function dgPhase(A,clock){const H=1300,M=1000,m=A.seq.length,k=Math.floor(clock/(H+M))%m,t=clock%(H+M),i=A.seq[k],j=A.seq[(k+1)%m],frac=(k*(H+M)+t)/(m*(H+M));
+  if(t<H)return[i,j,0,A.fr[i].lab,0,frac];const x=(t-H)/M,e=dgSpring(x);return[i,j,e,A.fr[x<.5?i:j].lab,1-x,frac]}
 function dgAnimHTML(id){const A=dgGet(id);if(!A)return'';
   const ln=(t=>{const w=t.split(' ');let L=[''];w.forEach(x=>{const c=L[L.length-1];if((c+' '+x).trim().length>30&&c)L.push(x);else L[L.length-1]=(c+' '+x).trim()});return L})(A.fr[0].lab);
-  return `<figure class="dgm dga-wrap"><svg class="dga" data-id="${esc(id)}" viewBox="0 0 248 146" role="img" aria-label="${esc(exById(id).name)} animation"><g class="stage">${dgDraw(A,0,A.seq[1],0)}</g><text class="dl" x="124" y="136" text-anchor="middle">${esc(A.fr[0].lab)}</text></svg>
-  <div class="row between"><span class="note">Animated sketch</span><button class="btn out sm" data-act="dgtoggle" aria-pressed="${DGA.paused}">${DGA.paused?'Play':'Pause'}</button></div></figure>`}
+  return `<figure class="dgm dga-wrap"><svg class="dga" data-id="${esc(id)}" viewBox="0 0 248 146" role="img" aria-label="${esc(exById(id).name)} animation"><g class="stage">${dgDraw(A,0,A.seq[1],0)}</g><text class="dl" x="124" y="134" text-anchor="middle">${esc(A.fr[0].lab)}</text><rect x="64" y="141" width="120" height="2" rx="1" class="dtrack"/><rect x="64" y="141" width="0" height="2" rx="1" class="dprog"/></svg>
+  <div class="row between"><span class="note">Animated sketch</span><span class="row"><button class="btn out sm" data-act="dgslow" aria-pressed="${DGA.slow}">Slow</button> <button class="btn out sm" data-act="dgtoggle" aria-pressed="${DGA.paused}">${DGA.paused?'Play':'Pause'}</button></span></div></figure>`}
 function dgTick(ts){const el=document.querySelector('svg.dga');if(!el||!el.isConnected){DGA.raf=0;return}
-  const dt=Math.max(0,Math.min(100,ts-DGA.last));DGA.last=ts;if(!DGA.paused)DGA.clock+=dt;
-  const A=dgGet(el.dataset.id);if(A){const[i,j,u,lab]=dgPhase(A,DGA.clock);el.querySelector('.stage').innerHTML=dgDraw(A,i,j,u,lab);el.querySelector('.dl').textContent=lab}
+  const dt=Math.max(0,Math.min(100,ts-DGA.last));DGA.last=ts;if(!DGA.paused)DGA.clock+=dt*(DGA.slow?.5:1);
+  const A=dgGet(el.dataset.id);if(A){const[i,j,u,lab,gh,fr]=dgPhase(A,DGA.clock);el.querySelector('.stage').innerHTML=(gh>0.02?`<g opacity="${(gh*.16).toFixed(3)}">${dgDraw(A,i,i,0)}</g>`:'')+dgDraw(A,i,j,u,lab);el.querySelector('.dl').textContent=lab;const pr=el.querySelector('.dprog');if(pr)pr.setAttribute('width',(120*fr).toFixed(1))}
   DGA.raf=requestAnimationFrame(dgTick)}
 function dgStart(){if(dgReduced()||DGA.raf||!document.querySelector('svg.dga'))return;DGA.clock=0;DGA.last=performance.now();DGA.raf=requestAnimationFrame(dgTick)}
 
@@ -1110,7 +1124,7 @@ function timerTick(){const T=S.tmr;if(!T)return;const ms=(T.paused||Date.now())-
   const el=ms/1000;tn.textContent=`${T.paused?'Paused · ':''}${T.name} · set ${T.si+1}${T.sides>1?` · side ${T.round} of ${T.sides}`:''}`;tt.textContent=fmtT(el);
   if(!T.fl.go){T.fl.go=1;if(T.ready)beep(900)}
   const g=T.goal;if(g){const top=g.hi||g.lo;tp.style.width=Math.min(100,el/top*100)+'%';
-    if(!T.fl.lo&&el>=g.lo){T.fl.lo=1;beep(900,g.hi?1:2)}if(g.hi&&!T.fl.hi&&el>=g.hi){T.fl.hi=1;beep(900,2)}
+    if(!T.fl.lo&&el>=g.lo){T.fl.lo=1;const tb=$('#tbar');if(tb){tb.classList.remove('hit');void tb.offsetWidth;tb.classList.add('hit')}beep(900,g.hi?1:2)}if(g.hi&&!T.fl.hi&&el>=g.hi){T.fl.hi=1;beep(900,2)}
     if(tg)tg.textContent=el<g.lo?`${Math.ceil(g.lo-el)} s to goal`:g.hi&&el<g.hi?`Goal reached. Hold to ${g.hi} s if you can`:'Goal reached'+(T.sides>1&&T.round<T.sides?'':'. Tap Done when finished');
     if(T.sides>1&&T.round<T.sides&&el>=top){T.round++;T.fl={};T.t0=Date.now()+3000;beep(900,2)}}
   else tp.style.width='0'}
@@ -1220,7 +1234,7 @@ function entryHTML(e,ei){
    ${noteExHTML(e.ex)}
    <div class="hint">${hint}</div>
    ${e.sets.map((s,si)=>`<div class="set ${s.ok?'ok':''}"><span class="n">${si+1}</span>${F.map(([k,u])=>{const pv=ls[si]?.[k]??ls[ls.length-1]?.[k];
-     return `<label class="fld"><input type="text" inputmode="decimal" data-b="set" data-ei="${ei}" data-si="${si}" data-k="${k}" value="${esc(s[k]??'')}" placeholder="${esc(pv??'')}" aria-label="Set ${si+1} ${u}"><i>${u}</i></label>`}).join('')}
+     return `<label class="fld"><input type="text" inputmode="decimal" enterkeyhint="next" data-b="set" data-ei="${ei}" data-si="${si}" data-k="${k}" value="${esc(s[k]??'')}" placeholder="${esc(pv??'')}" aria-label="Set ${si+1} ${u}"><i>${u}</i></label>`}).join('')}
      ${TIMED[e.type]?`<button class="tick play" data-act="tstart:${ei}:${si}" aria-label="Start timer for set ${si+1}"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></svg></button>`:''}<button class="tick" data-act="tick:${ei}:${si}" aria-pressed="${!!s.ok}" aria-label="Set ${si+1} done">${CHECK}</button><button class="x" data-act="delset:${ei}:${si}" aria-label="Remove set ${si+1}">×</button></div>`).join('')}
    <div class="exfoot"><button class="link" data-act="addset:${ei}">Add set</button><button class="link" data-act="info:${esc(e.ex)}">How to</button>${TIMED[e.type]?`<button class="link timerlink" data-act="tstart:${ei}">Start timer</button>`:''}<button class="link" data-act="swap:${ei}">Swap</button><button class="link bad" data-act="rm:${ei}">Remove</button></div></section>`}
 
@@ -1525,6 +1539,7 @@ document.addEventListener('click',async ev=>{
     else{const ci=k==='core'?se.entries.findIndex(e=>e.rt==='cool'):-1;if(ci>=0)se.entries.splice(ci,0,...es);else se.entries.push(...es)}
     se['r_'+k]=true;tidyOrder(se);saveSession(S.date);render(true);break}
   case'pal':{applyPal(arg);HERO=null;render(true);break}
+  case'dgslow':DGA.slow=!DGA.slow;el.setAttribute('aria-pressed',String(DGA.slow));break;
   case'dgtoggle':DGA.paused=!DGA.paused;el.textContent=DGA.paused?'Play':'Pause';el.setAttribute('aria-pressed',String(DGA.paused));break;
   case'automob':S.profile.autoWarm=!S.profile.autoWarm;saveApp();render(true);break;
   case'goal':{const n=+arg;$('#pf-target').value=n;el.parentNode.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c===el)));if(S.profile){S.profile.target=n;saveApp()}break}
@@ -1536,8 +1551,10 @@ document.addEventListener('click',async ev=>{
   case'tmute':S.profile.timerMute=!S.profile.timerMute;saveApp();timerBar();break;
   case'swapflagged':{const se=cur();if(!se)break;se.entries=se.entries.map(e=>{const x=exById(e.ex);if(!x||!conflict(x)||okSets(e).length)return e;const al=pickAlt(x);if(!al)return e;const n=mkEntry(al.id,e.sets.length,e.target);n.from=e.from||e.name;return n});saveSession(S.date);render(true);break}
   case'start':startSession(arg);break;
-  case'tick':{const[ei,si]=arg.split(':').map(Number),s=cur().entries[ei].sets[si];s.ok=!s.ok;saveSession(S.date);render(true);break}
-  case'addset':{const e=cur().entries[+arg],l=e.sets[e.sets.length-1]||{};const n={ok:false};for(const[k]of FIELDS[e.type])if(l[k]!=null)n[k]=l[k];e.sets.push(n);saveSession(S.date);render(true);break}
+  case'tick':{const[ei,si]=arg.split(':').map(Number),s=cur().entries[ei].sets[si];s.ok=!s.ok;saveSession(S.date);
+    {const row=el.closest('.set');if(row)row.classList.toggle('ok',s.ok);el.setAttribute('aria-pressed',String(s.ok));S.dirty=true;clearTimeout(S.tkT);S.tkT=setTimeout(()=>render(),450)}
+    if(s.ok){const b=document.querySelector(`[data-act="tick:${ei}:${si}"]`);if(b){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}}break}
+  case'addset':{const e=cur().entries[+arg],l=e.sets[e.sets.length-1]||{};const n={ok:false};for(const[k]of FIELDS[e.type])if(l[k]!=null)n[k]=l[k];e.sets.push(n);saveSession(S.date);render(true);{const f=document.querySelectorAll(`#view input[data-b="set"][data-ei="${+arg}"][data-si="${e.sets.length-1}"]`)[0];if(f&&document.body.classList.contains('kb'))f.focus({preventScroll:true})}break}
   case'delset':{const[ei,si]=arg.split(':').map(Number);cur().entries[ei].sets.splice(si,1);saveSession(S.date);render(true);break}
   case'rm':cur().entries.splice(+arg,1);saveSession(S.date);render(true);break;
   case'finish':cur().done=!cur().done;saveSession(S.date);render(true);break;
@@ -1749,15 +1766,17 @@ function addSkill(tid){const tr=TRACKS.find(t=>t.id===tid),st=(S.tracks||{})[tid
   if(!cur())startSession('blank');const en=mkEntry(id,sets,stepTxt(id,sets,tg,side));if(!cur().entries.some(x=>x.ex===en.ex))addEntry(cur(),en);saveSession(S.date);return true}
 
 /* ---------- keyboard stability ---------- */
-(function(){const vv=window.visualViewport;let base=vv?vv.height:innerHeight,t=0,last=null;
-  const isF=e=>e&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName);
-  function kbd(){const open=vv&&base-vv.height>140&&isF(document.activeElement);document.body.classList.toggle('kb',!!open)}
-  function reveal(){const e=document.activeElement;if(!isF(e))return;const h=vv?vv.height:innerHeight,r=e.getBoundingClientRect(),top=vv?vv.offsetTop:0;
-    if(r.top<top+70||r.bottom>top+h-24){window.scrollBy({top:r.top-(top+h*.35),behavior:'auto'})}}
-  document.addEventListener('focusin',e=>{if(!isF(e.target))return;last=e.target;clearTimeout(t);t=setTimeout(()=>{kbd();reveal()},320)});
-  document.addEventListener('focusout',()=>setTimeout(()=>{if(!isF(document.activeElement)){document.body.classList.remove('kb');base=vv?vv.height:innerHeight}},80));
-  if(vv){vv.addEventListener('resize',()=>{if(!isF(document.activeElement)&&vv.height>base-140)base=Math.max(base,vv.height);clearTimeout(t);t=setTimeout(()=>{kbd();reveal()},120)})}
-  addEventListener('orientationchange',()=>setTimeout(()=>{base=vv?vv.height:innerHeight},400));
+(function(){let t=0;const isF=e=>e&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName),inView=e=>!!e.closest&&!!e.closest('#view,.panel');
+  /* layout is fixed the moment a field gets focus, before the keyboard opens, so nothing resizes mid-typing */
+  document.addEventListener('focusin',e=>{if(!isF(e.target)||!inView(e.target))return;clearTimeout(t);document.body.classList.add('kb');
+    if(e.target.dataset&&e.target.dataset.b==='set'){try{e.target.select()}catch(x){}}});
+  document.addEventListener('focusout',()=>{clearTimeout(t);t=setTimeout(()=>{if(!isF(document.activeElement))document.body.classList.remove('kb')},250)});
+  /* tapping a set's check or play button keeps the keyboard and focus where they are */
+  document.addEventListener('mousedown',e=>{if(e.target.closest&&e.target.closest('.set .tick')&&isF(document.activeElement))e.preventDefault()});
+  /* Enter / Next moves to the next number box without leaving the keyboard */
+  document.addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.dataset||e.target.dataset.b!=='set')return;e.preventDefault();
+    const all=[...document.querySelectorAll('#view input[data-b="set"]')],n=all[all.indexOf(e.target)+1];
+    if(n){n.focus({preventScroll:true});const vv=window.visualViewport,h=vv?vv.height:innerHeight,r=n.getBoundingClientRect();if(r.bottom>h-20||r.top<60)n.scrollIntoView({block:'center'})}else e.target.blur()});
 })();
 
 /* ---------- boot ---------- */
