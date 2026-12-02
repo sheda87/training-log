@@ -219,6 +219,7 @@ details.tbl th{color:var(--ink-2);font-size:12px}
 /* sheet */
 #sheet:empty{display:none}
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.panel.tall{height:86%}
 .panel{background:var(--bg);width:100%;max-width:560px;max-height:86%;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px}
 .pick{width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:52px;display:block}
 .pick strong{font-weight:600} .pick small{display:block;color:var(--ink-2);font-size:12px} .pick em{font-style:normal;color:var(--warn);font-size:12px;font-weight:600}
@@ -765,7 +766,7 @@ function tidyOrder(se){se.entries=se.entries.map((e,i)=>[e,i]).sort((a,b)=>rank(
 /* ---------- state ---------- */
 const LSK='training-log-v1';
 const S={entered:false,tab:'today',date:today(),loaded:false,db:null,root:null,sample:null,dl:null,
-  profile:null,tracks:{},shared:[],photoDraft:null,custom:[],rest:{knee:false,elbow:false,ankle:false,shoulder:false},nudge:{},sessions:{},weights:{},days:{},
+  profile:null,myDays:{},sugDis:{},sug:[],tracks:{},shared:[],photoDraft:null,custom:[],rest:{knee:false,elbow:false,ankle:false,shoulder:false},nudge:{},sessions:{},weights:{},days:{},
   imp:null,impDone:'',sheet:null,range:'6M',strengthEx:null,draft:null,diaryDate:today(),chat:[],busy:false,ctl:null,confirmDel:false,dirty:false};
 const exAll=()=>[...LIB,...S.custom.map(c=>({joints:[],alts:[],equip:'Custom',...c}))];
 const exById=id=>exAll().find(e=>e.id===id);
@@ -788,11 +789,12 @@ function histFor(id){const out=[];for(const d of sessDates())for(const e of S.se
 /* ---------- persistence (this browser only) ---------- */
 const timers={},pendingDates=new Set();let lsT;
 function setSync(s){const el=$('#sync');if(!el)return;el.dataset.s=s;el.textContent=({ok:'Saved on this device',err:'Could not save',load:'Loading'})[s]||''}
-const snapshot=()=>({v:1,profile:S.profile,custom:S.custom,shared:S.shared,tracks:S.tracks,rest:S.rest,nudge:S.nudge,sessions:S.sessions,weights:S.weights,days:S.days,lastBackup:S.lastBackup||null});
+const snapshot=()=>({v:1,profile:S.profile,custom:S.custom,shared:S.shared,tracks:S.tracks,rest:S.rest,nudge:S.nudge,sessions:S.sessions,weights:S.weights,days:S.days,myDays:S.myDays,sugDis:S.sugDis,lastBackup:S.lastBackup||null});
 function saveLocal(){try{localStorage.setItem(LSK,JSON.stringify(snapshot()));setSync('ok')}catch(e){setSync('err')}}
 function persist(){clearTimeout(lsT);lsT=setTimeout(saveLocal,150)}
 const saveApp=()=>persist(),saveSession=()=>persist();
 function applyData(d){if(!d)return;if(d.profile)S.profile=d.profile;S.custom=d.custom||S.custom;S.shared=Array.isArray(d.shared)?d.shared:S.shared;S.tracks=d.tracks&&typeof d.tracks==='object'?d.tracks:S.tracks;S.rest={...S.rest,...(d.rest||{})};S.nudge=d.nudge||S.nudge;
+  S.myDays=d.myDays&&typeof d.myDays==='object'?d.myDays:S.myDays;S.sugDis=d.sugDis||S.sugDis;regMyDays();
   S.sessions=d.sessions||S.sessions;S.weights=d.weights||S.weights;S.days=d.days||S.days;S.lastBackup=d.lastBackup||S.lastBackup||null}
 function loadLocal(){applyData(tryJ(()=>JSON.parse(localStorage.getItem(LSK)||'null'),null));S.loaded=true;setSync('ok');render(true)}
 addEventListener('pagehide',()=>{clearTimeout(lsT);saveLocal()});
@@ -815,7 +817,7 @@ function mkEntry(id,n,tgt){let ex=exById(id),from=null;
     if(src)for(const [k] of FIELDS[ex.type])if(src[k]!=null)o[k]=src[k];return o});
   return{ex:ex.id,name:ex.name,type:ex.type,target:tgt||'',sets,from}}
 function planItem(it){const[id,n,t]=it;if(id[0]!=='@')return{id,n,t};const tr=TRACKS.find(x=>x.id===id.slice(1)),st=(S.tracks||{})[tr.id],[sid,sets,tg,side]=tr.steps[st&&tr.steps[st.lvl]?st.lvl:tr.def];return{id:sid,n:n||sets,t:stepTxt(sid,n||sets,tg,side)}}
-function nextPlan(){const d=sessDates().filter(x=>x<=S.date&&['A','B','C'].includes(S.sessions[x].plan)).pop();if(!d)return'A';return{A:'B',B:'C',C:'A'}[S.sessions[d].plan]||'A'}
+function nextPlan(){const rot=['A','B','C',...Object.keys(S.myDays||{})],d=sessDates().filter(x=>x<=S.date&&rot.includes(S.sessions[x].plan)).pop();if(!d)return'A';return rot[(rot.indexOf(S.sessions[d].plan)+1)%rot.length]}
 function startSession(kind){const d=S.date;let s;
   if(PLAN[kind]){const seen=new Set();s={date:d,plan:kind,title:`Day ${kind} · ${PLAN[kind].name}`,entries:PLAN[kind].items.map(it=>{const r=planItem(it);return mkEntry(r.id,r.n,r.t)}).filter(e=>!seen.has(e.ex)&&seen.add(e.ex))}}
   else if(kind==='walk')s={date:d,plan:null,title:'Walk / cardio',entries:[mkEntry('walk',1,'')]};
@@ -824,6 +826,58 @@ function startSession(kind){const d=S.date;let s;
   if(PLAN[kind]&&S.profile&&S.profile.autoWarm){s.entries=[...routine('warm',s.entries),...s.entries];s.r_warm=true}
   Object.assign(s,{note:'',feel:null,done:false,created:Date.now()});S.sessions[d]=s;saveSession(d);render(true)}
 const cur=()=>S.sessions[S.date];
+
+/* ---------- suggested sessions ---------- */
+const SUG_G=['Legs','Hinge & glutes','Push','Pull'],SUG_SHORT={'Legs':'Legs','Hinge & glutes':'Hinge','Push':'Push','Pull':'Pull'},MYL=['D','E','F','G','J','K','L','M'];
+const STD_IDS=(()=>{const q=new Set();['A','B','C'].forEach(k=>PLAN[k].items.forEach(i=>q.add(i[0])));return q})();
+const daysAgo=d=>Math.round((pd(today())-pd(d))/864e5);
+function sugStats(){const cut=addDays(today(),-42),T=today(),st={freq:{},last:{},sets:{},gl:{},tgt:{},n:0};
+  for(const d of sessDates()){const se=S.sessions[d];if(d<cut||d>T||!isActive(se))continue;st.n++;
+    for(const e of se.entries||[]){const ok=okSets(e).length,ex=exById(e.ex);if(!ok||!ex)continue;
+      st.freq[e.ex]=(st.freq[e.ex]||0)+1;if(!st.last[e.ex]||d>st.last[e.ex]){st.last[e.ex]=d;st.tgt[e.ex]={t:e.target,n:e.sets.length}}
+      st.sets[ex.group]=(st.sets[ex.group]||0)+ok;if(!st.gl[ex.group]||d>st.gl[ex.group])st.gl[ex.group]=d}}
+  return st}
+function sugReady(id){const r=recentEntries(id,2);if(r.length<2)return false;
+  return r.every(({e})=>{const m=(e.target||'').match(/(\d+)\D+(\d+)/),ok=okSets(e);return !!m&&(e.type==='wr'||e.type==='br')&&ok.length>=2&&ok.every(x=>(x.r||0)>=+m[2])})}
+function buildSuggestions(){const st=sugStats();if(st.n<3)return{need:3-st.n,list:[]};
+  const pool=g=>exAll().filter(e=>e.group===g&&e.type!=='cd'&&!conflict(e)&&(st.freq[e.id]||STD_IDS.has(e.id)))
+    .map(e=>({id:e.id,sc:(st.freq[e.id]||0)*2+(STD_IDS.has(e.id)?1:0)-(st.last[e.id]&&daysAgo(st.last[e.id])<2?50:0)})).sort((a,b)=>b.sc-a.sc);
+  const pick=(g,k,used)=>{const o=[];for(const x of pool(g)){if(o.length>=k)break;if(!used.has(x.id)){o.push(x.id);used.add(x.id)}}return o};
+  const item=id=>{const ex=exById(id),t=st.tgt[id],n=t?Math.min(4,Math.max(2,t.n)):(ex.type==='tm'||ex.type==='wt'?2:3),
+    tg=(t&&t.t)||({wr:'8–12',br:'10–15',tm:'30 sec',wt:'30 sec'})[ex.type]||'';return[id,n,tg]};
+  const minOf=its=>Math.round(its.reduce((a,i)=>a+i[1]*2.4+1,0));
+  const gs=SUG_G.map(g=>({g,s:st.sets[g]||0,d:st.gl[g]?daysAgo(st.gl[g]):99})).sort((a,b)=>a.s-b.s||b.d-a.d),out=[];
+  {const u=new Set(),f0=gs[0].g,f1_=gs[1].g,ids=[...pick(f0,2,u),...pick(f1_,2,u),...pick(gs[2].g,1,u),...pick('Core',1,u)];
+    if(ids.length>=4){const its=ids.map(item);out.push({key:'focus',sig:'focus:'+[f0,f1_].sort().join('+'),name:`${SUG_SHORT[f0]} + ${SUG_SHORT[f1_]} focus`,
+      why:`Least work lately: ${gs[0].s} sets of ${SUG_SHORT[f0].toLowerCase()} and ${gs[1].s} of ${SUG_SHORT[f1_].toLowerCase()} in 6 weeks.`,items:its,min:minOf(its)})}}
+  {const u=new Set(),ids=[...SUG_G.flatMap(g=>pick(g,1,u)),...pick('Core',1,u)];
+    if(ids.length>=4){const top=SUG_G.slice().sort((a,b)=>(st.sets[b]||0)-(st.sets[a]||0))[0];ids.splice(4,0,...pick(top,1,u));const its=ids.map(item);
+      out.push({key:'fav',sig:'fav',name:'Your favorites',why:'Your most-done lifts, one for each part of the body. Skips what you trained in the last 2 days.',items:its,min:minOf(its)})}}
+  {const u=new Set(),rd=Object.keys(st.freq).filter(id=>{const x=exById(id);return x&&!conflict(x)&&sugReady(id)}).sort((a,b)=>st.freq[b]-st.freq[a]).slice(0,4);
+    if(rd.length){rd.forEach(i=>u.add(i));const have=new Set(rd.map(i=>exById(i).group)),ids=[...rd];SUG_G.filter(g=>!have.has(g)).forEach(g=>ids.push(...pick(g,1,u)));ids.push(...pick('Core',1,u));
+      const its=ids.slice(0,7).map(item);out.push({key:'prog',sig:'prog',name:'Level-up day',why:`Ready for a bump: ${rd.slice(0,3).map(i=>exById(i).name).join(', ')} hit top reps in your last two sessions.`,items:its,min:minOf(its)})}}
+  return{need:0,list:out}}
+function sugHTML(){const r=buildSuggestions();S.sug=r.list;
+  if(!r.list.length)return r.need>0?`<div class="card note">Suggested sessions unlock after ${r.need} more logged workout${r.need>1?'s':''}. They are built from what you actually do.</div>`:'';
+  return `<h2 style="margin:0">Suggested for today</h2><div class="stack">${r.list.map(x=>`<button class="plan" data-act="startsug:${x.key}"><span class="ltr">✦</span><span><strong>${esc(x.name)}<span class="tag">about ${x.min} min</span></strong><small>${esc(x.why)}<br>${x.items.map(i=>esc(exById(i[0]).name)).join(' · ')}</small></span></button>`).join('')}</div><h2 style="margin:6px 0 0">Or pick a day</h2>`}
+function startSug(key){const x=(S.sug||[]).find(q=>q.key===key);if(!x)return;const d=S.date,seen=new Set();
+  const se={date:d,plan:null,sug:x.sig,title:'Suggested · '+x.name,entries:x.items.map(([id,n,t])=>mkEntry(id,n,t)).filter(e=>!seen.has(e.ex)&&seen.add(e.ex))};
+  if(S.profile&&S.profile.autoWarm){se.entries=[...routine('warm',se.entries),...se.entries];se.r_warm=true}
+  Object.assign(se,{note:'',feel:null,done:false,created:Date.now()});S.sessions[d]=se;saveSession(d);render(true)}
+function regMyDays(){Object.entries(S.myDays||{}).forEach(([k,v])=>{PLAN[k]={name:v.name,desc:'From your suggested sessions',items:v.items}})}
+function promoInfo(){const cut=addDays(today(),-56),T=today(),o={};
+  for(const d of sessDates()){const se=S.sessions[d];if(d<cut||d>T||!se.sug||!isActive(se))continue;const q=o[se.sug]=o[se.sug]||{n:0,last:d};q.n++;q.last=d}return o}
+function promoBanner(){const dis=S.sugDis||{},now=Date.now(),ok=k=>!dis[k]||now-dis[k]>28*864e5,my=S.myDays||{},pi=promoInfo();let h='';
+  if(Object.keys(my).length<MYL.length)for(const[sig,v]of Object.entries(pi)){
+    if(v.n<3||Object.values(my).some(m=>m.sig===sig)||!ok('p:'+sig))continue;const se=S.sessions[v.last];
+    h+=`<div class="banner">You have done <b>${esc((se.title||'').replace('Suggested · ',''))}</b> ${v.n} times. Add it to your rotation as a permanent day? <button class="btn sm" data-act="promo:${esc(sig)}">Add as a day</button> <button class="link" style="min-height:0;padding:0" data-act="nopromo:${esc(sig)}">Not now</button></div>`;break}
+  for(const[k,m]of Object.entries(my)){const used=sessDates().filter(d=>S.sessions[d].plan===k).pop(),age=daysAgo(used||m.since||today());
+    if(age>56&&ok('d:'+k)){h+=`<div class="banner">Day ${k} · ${esc(m.name)} has not come up in ${Math.round(age/7)} weeks. <button class="btn sm" data-act="demote:${k}">Remove from rotation</button> <button class="link" style="min-height:0;padding:0" data-act="keepday:${k}">Keep it</button></div>`;break}}
+  return h}
+function promoteSig(sig){const my=S.myDays=S.myDays||{},k=MYL.find(l=>!my[l]);if(!k)return;
+  const d=sessDates().filter(x=>S.sessions[x].sug===sig).pop(),se=d&&S.sessions[d];if(!se)return;
+  const items=(se.entries||[]).filter(e=>!e.rt).map(e=>[e.ex,Math.max(1,e.sets.length),e.target||'']);if(items.length<3)return;
+  my[k]={name:(se.title||'').replace('Suggested · ','')||'Suggested day',sig,items,since:today()};regMyDays();saveApp()}
 
 /* ---------- charts ---------- */
 function niceTicks(lo,hi,n){if(lo===hi){lo-=1;hi+=1}const raw=(hi-lo)/n,mag=10**Math.floor(Math.log10(raw)),f=raw/mag;
@@ -1200,7 +1254,7 @@ function viewToday(){
   const bk=nAct>=3&&stale?`<div class="banner">Your log lives in this browser. <button class="link" style="min-height:0;padding:0" data-act="tab:me">Back it up</button> so a phone reset can\u2019t erase it.</div>`:'';
   const head=`${nudgeHTML()}${fl}${bk}${strip}<p class="weekline"><b>${act}</b> of ${target} active days this week</p>${rest}`;
   if(!ses){const rec=nextPlan();
-    return head+`<h1>${d===t?'Start today’s workout':fmtD(d,{weekday:'long',month:'short',day:'numeric'})}</h1><div class="stack">`+
+    return head+`<h1>${d===t?'Start today’s workout':fmtD(d,{weekday:'long',month:'short',day:'numeric'})}</h1>${promoBanner()}${sugHTML()}<div class="stack">`+
     Object.entries(PLAN).map(([k,p])=>`<button class="plan" data-act="start:${k}"><span class="ltr">${k}</span><span><strong>${esc(p.name)}${k===rec?'<span class="tag">Up next</span>':''}</strong><small>${p.desc?esc(p.desc)+'<br>':''}${p.items.map(i=>esc(exById(planItem(i).id).name)).join(' · ')}</small></span></button>`).join('')+
     `<button class="plan" data-act="start:walk"><span class="ltr">↗</span><span><strong>Walk or cardio only</strong><small>A 20 minute walk counts as a win</small></span></button>
      <button class="plan" data-act="start:mob"><span class="ltr">~</span><span><strong>Mobility + core day</strong><small>About 25 minutes with core work. Counts as an active day</small></span></button>
@@ -1473,7 +1527,7 @@ function renderSheet(){const el=$('#sheet'),sh=S.sheet;if(!sh){el.innerHTML='';r
    <input id="sq" type="text" placeholder="Search exercises" value="${esc(sh.q||'')}" aria-label="Search exercises">
    <div class="chips">${['All',...GROUPS].map(g=>`<button class="chip" data-act="grp:${g}" aria-pressed="${(sh.g||'All')===g}">${g}</button>`).join('')}</div>
    <div class="stack" id="pl">${pickList()}</div><button class="btn out" data-act="newcustom">Create an exercise</button>`}
-  el.innerHTML=`<div class="scrim" data-act="closesheet"><div class="panel" role="dialog" aria-modal="true">${body}</div></div>`;dgStart()}
+  el.innerHTML=`<div class="scrim" data-act="closesheet"><div class="panel${sh.k==='add'||sh.k==='swap'?' tall':''}" role="dialog" aria-modal="true">${body}</div></div>`;dgStart()}
 function pickList(){const sh=S.sheet,q=(sh.q||'').toLowerCase();let L=exAll();
   if(sh.g&&sh.g!=='All')L=L.filter(e=>e.group===sh.g);if(q)L=L.filter(e=>e.name.toLowerCase().includes(q));
   let top='';
@@ -1551,6 +1605,11 @@ document.addEventListener('click',async ev=>{
   case'tmute':S.profile.timerMute=!S.profile.timerMute;saveApp();timerBar();break;
   case'swapflagged':{const se=cur();if(!se)break;se.entries=se.entries.map(e=>{const x=exById(e.ex);if(!x||!conflict(x)||okSets(e).length)return e;const al=pickAlt(x);if(!al)return e;const n=mkEntry(al.id,e.sets.length,e.target);n.from=e.from||e.name;return n});saveSession(S.date);render(true);break}
   case'start':startSession(arg);break;
+  case'startsug':startSug(arg);break;
+  case'promo':promoteSig(arg);render(true);break;
+  case'nopromo':S.sugDis[`p:${arg}`]=Date.now();saveApp();render(true);break;
+  case'demote':delete S.myDays[arg];delete PLAN[arg];saveApp();render(true);break;
+  case'keepday':S.sugDis[`d:${arg}`]=Date.now();saveApp();render(true);break;
   case'tick':{const[ei,si]=arg.split(':').map(Number),s=cur().entries[ei].sets[si];s.ok=!s.ok;saveSession(S.date);
     {const row=el.closest('.set');if(row)row.classList.toggle('ok',s.ok);el.setAttribute('aria-pressed',String(s.ok));S.dirty=true;clearTimeout(S.tkT);S.tkT=setTimeout(()=>render(),450)}
     if(s.ok){const b=document.querySelector(`[data-act="tick:${ei}:${si}"]`);if(b){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}}break}

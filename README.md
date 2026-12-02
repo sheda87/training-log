@@ -87,3 +87,9 @@ A fourth plan day for home: jump rope intervals, two 5 lb dumbbells, a bench and
 - Tapping a set's check no longer redraws the screen or closes the keyboard; the page refreshes after you finish typing.
 - The Return/Next key jumps to the next box, and tapping a box selects its number so you can just type over it.
 - Add set while typing puts the cursor in the new row.
+
+## Suggested sessions (v22)
+- After 3 logged workouts in the last 6 weeks, the Log tab shows up to three one-tap "Suggested for today" sessions built on your phone from your own data: a focus day for the body areas you've trained least, your favorites, and a level-up day for lifts where you hit top reps twice in a row. Resting joints are skipped.
+- Sessions you start from a suggestion are remembered. Do the same one 3 times in 8 weeks and the app offers to add it to your rotation as Day D, E, F... Add it and it joins "Up next" after A, B, C.
+- A day you added that hasn't come up in 8 weeks is offered for removal ("Remove" or "Keep it", and it won't ask again for 4 weeks).
+- The add-exercise and swap pop-ups now keep a fixed height so they don't jump as the list filters.
