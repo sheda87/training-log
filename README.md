@@ -104,3 +104,7 @@ A fourth plan day for home: jump rope intervals, two 5 lb dumbbells, a bench and
 ## Apex theme (v25)
 - The app now has a single theme, Apex: ink-black ground (or cool lavender-white in light mode), a hot ember accent, and a fire-to-water iridescent sweep on buttons and the top edge. The theme picker, Classic, Mermaid and Miami Vice are gone.
 - New greetings about building a dream physique, a time-of-day eyebrow ("Rise and train", "Midday power"), a finish message after each workout, and a new lightning-and-barbell app icon. Re-add the app to your home screen to pick up the new icon.
+
+## Water and steel (v26)
+- Apex now leans water and steel: deep navy ground, cool steel surfaces, electric azure accent, and an iridescent sweep of aqua, sky and silver.
+- Graphics: an animated welcome banner (a steel barbell and lightning bolt over rolling waves with rippling rings), a wave underline under every page heading, a faint steel hatch and glow behind the app, ripple rings on "ready to move up" cards, and a new water-and-steel app icon. Motion turns off with Reduce Motion.

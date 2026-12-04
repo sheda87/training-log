@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f4f1fb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0a0b12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#eef3f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070d17" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Training Log">
@@ -18,28 +18,40 @@
 <style>
 /* Layout: one phone column, five bottom tabs. Look: gym-floor signage (condensed numerals, chalk-gray ground, one blue). */
 :root{
-  --bg:#f4f1fb; --surface:#ffffff; --surface-2:#ebe6f7; --ink:#14111f; --ink-2:#4a4566; --ink-3:#6c6786;
-  --line:#dcd6ee; --grid:#e8e3f4; --accent:#d62a17; --accent-ink:#ffffff; --accent-soft:#ffe6e1;
-  --good:#07805a; --good-soft:#d9f4ea; --warn:#a85a00; --warn-soft:#fff0d6; --bad:#c4162a;
-  --irid:linear-gradient(110deg,#ff5a47,#ff9a3c,#ff5fa2,#b794ff,#4be0f5,#ff5a47);--irid-glow:rgba(255,70,50,.38);--l1:#ff3d2e;--l2:#8b5cf6;
+  --bg:#eef3f9; --surface:#ffffff; --surface-2:#e2eaf3; --ink:#0c1624; --ink-2:#43556b; --ink-3:#66788d;
+  --line:#d3deea; --grid:#e1e9f2; --accent:#0a6fc2; --accent-ink:#ffffff; --accent-soft:#dcecfa;
+  --good:#08825f; --good-soft:#d8f3ea; --warn:#a85a00; --warn-soft:#fff0d6; --bad:#c4162a;
+  --irid:linear-gradient(110deg,#5fd0ff,#8fb4ff,#d3dfee,#4be0d0,#6fa3ff,#5fd0ff);--irid-glow:rgba(40,150,255,.38);--l1:#1fa0ff;--l2:#5b6cff;
   --display:'Barlow Condensed','Arial Narrow',system-ui,sans-serif; --text:'Barlow',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14'%3E%3Cpath d='M0 7c10 0 10-5 20-5s10 10 20 10 10-10 20-10 10 10 20 10 10-10 20-10 10 5 20 5v7H0z' fill='%23000'/%3E%3C/svg%3E");
+  --rings:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none' stroke='%2335c4ff' stroke-width='3'%3E%3Ccircle cx='96' cy='60' r='14' opacity='.5'/%3E%3Ccircle cx='96' cy='60' r='30' opacity='.3'/%3E%3Ccircle cx='96' cy='60' r='48' opacity='.18'/%3E%3C/svg%3E");
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#0a0b12; --surface:#12141f; --surface-2:#1b1e2f; --ink:#f6f5fc; --ink-2:#bcbfd6; --ink-3:#8b90ab;
-  --line:#2a2e47; --grid:#21253b; --accent:#ff4d3a; --accent-ink:#1a0603; --accent-soft:#35150f;
+  --bg:#070d17; --surface:#0e1726; --surface-2:#16223a; --ink:#f1f6fc; --ink-2:#b3c1d4; --ink-3:#8497ae;
+  --line:#23324d; --grid:#1a2740; --accent:#35c4ff; --accent-ink:#03121c; --accent-soft:#0d2a40;
   --good:#2ee6a6; --good-soft:#0f2e25; --warn:#ffb020; --warn-soft:#33250c; --bad:#ff7085;
-  --irid-glow:rgba(255,77,58,.45); color-scheme:dark; } }
+  --irid-glow:rgba(53,196,255,.45); color-scheme:dark; } }
 :root[data-theme="dark"]{
-  --bg:#0a0b12; --surface:#12141f; --surface-2:#1b1e2f; --ink:#f6f5fc; --ink-2:#bcbfd6; --ink-3:#8b90ab;
-  --line:#2a2e47; --grid:#21253b; --accent:#ff4d3a; --accent-ink:#1a0603; --accent-soft:#35150f;
+  --bg:#070d17; --surface:#0e1726; --surface-2:#16223a; --ink:#f1f6fc; --ink-2:#b3c1d4; --ink-3:#8497ae;
+  --line:#23324d; --grid:#1a2740; --accent:#35c4ff; --accent-ink:#03121c; --accent-soft:#0d2a40;
   --good:#2ee6a6; --good-soft:#0f2e25; --warn:#ffb020; --warn-soft:#33250c; --bad:#ff7085;
-  --irid-glow:rgba(255,77,58,.45); color-scheme:dark; }
-/* Apex: ember and steel. Fire-to-water energy, ink-black ground, one hot accent. */
+  --irid-glow:rgba(53,196,255,.45); color-scheme:dark; }
+/* Apex: water and steel. Deep navy ground, cool steel surfaces, one electric azure accent. */
+body{background-image:radial-gradient(120% 50% at 50% -8%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 62%),repeating-linear-gradient(135deg,color-mix(in srgb,var(--ink) 3.5%,transparent) 0 1px,transparent 1px 7px);background-attachment:fixed}
 body::before{content:"";position:fixed;inset:0 0 auto 0;height:3px;background:var(--irid);background-size:300% 100%;z-index:20}
 @media (prefers-reduced-motion:no-preference){body::before{animation:irid 8s linear infinite}}
 h1{text-transform:uppercase;letter-spacing:.03em}
+h1::after{content:"";display:block;height:12px;margin-top:6px;max-width:220px;background:var(--irid);background-size:300% 100%;-webkit-mask:var(--wave) repeat-x left/60px 12px;mask:var(--wave) repeat-x left/60px 12px;opacity:.9}
+@media (prefers-reduced-motion:no-preference){h1::after{animation:irid 7s linear infinite}}
+.landing h1::after{margin-inline:auto}
 .hero{background:var(--irid);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .card{border-top:2px solid var(--accent)}
+.up{background:var(--good-soft) var(--rings) no-repeat right center/auto 100%}
+.heroart{width:calc(100% + 32px);max-width:none;margin:-28px -16px -4px;display:block;pointer-events:none}
+.heroart .w1{animation:wv 9s ease-in-out infinite alternate}.heroart .w2{animation:wv 12s ease-in-out infinite alternate-reverse}.heroart .rp{transform-origin:195px 112px;animation:rp 4.5s ease-out infinite}.heroart .rp:nth-of-type(2){animation-delay:1.5s}.heroart .rp:nth-of-type(3){animation-delay:3s}
+@keyframes wv{from{transform:translateX(-18px)}to{transform:translateX(18px)}}
+@keyframes rp{0%{transform:scale(.4);opacity:.7}100%{transform:scale(1.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){.heroart *{animation:none!important}}
 .av{border-radius:50%;object-fit:cover;flex:none;display:inline-flex}
 .av.ini{align-items:center;justify-content:center;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--l1),var(--l2))}
 .photo-row{display:flex;gap:14px;align-items:center}
@@ -1220,15 +1232,22 @@ const ICON={
 const TABS=[['today','Log'],['progress','Progress'],['skills','Skills'],['diary','Journal'],['coach','Coach'],['me','Me']];
 const CHECK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
-const LINES=[n=>`Build the body you dream about${n}.`,n=>`Earn it${n}. Rep by rep.`,n=>`Go get it${n}. Nobody is coming to do it for you.`,n=>`Strong. Fast. Unstoppable${n}.`,n=>`Sculpt it${n}. One set at a time.`,n=>`Your future physique is watching${n}.`,n=>`Main character energy${n}. Train like it.`,n=>`Fire in the legs${n}. Steel in the spine.`,n=>`Power up${n}. It\u2019s time.`,n=>`Dream big${n}. Lift bigger.`,n=>`Bend the iron${n}.`,n=>`Train like the hero of your own story${n}.`,n=>`Today\u2019s reps are tomorrow\u2019s reflection${n}.`,n=>`Hungry for it${n}? Good. Go.`,n=>`Raise the bar${n}. Then raise it again.`,n=>`Discipline beats motivation${n}. Show up.`],
+const LINES=[n=>`Build the body you dream about${n}.`,n=>`Earn it${n}. Rep by rep.`,n=>`Go get it${n}. Nobody is coming to do it for you.`,n=>`Strong. Fast. Unstoppable${n}.`,n=>`Sculpt it${n}. One set at a time.`,n=>`Your future physique is watching${n}.`,n=>`Main character energy${n}. Train like it.`,n=>`Flow like water${n}. Strike like steel.`,n=>`Power up${n}. It\u2019s time.`,n=>`Dream big${n}. Lift bigger.`,n=>`Steel in the spine${n}. Water in the stride.`,n=>`Train like the hero of your own story${n}.`,n=>`Today\u2019s reps are tomorrow\u2019s reflection${n}.`,n=>`Hungry for it${n}? Good. Go.`,n=>`Raise the bar${n}. Then raise it again.`,n=>`Discipline beats motivation${n}. Show up.`],
  HYPE=['That is how it is done.','Another brick in the dream physique.','Strong work. Rest well, then go again.','You showed up and you went after it.','Built, not wished for.'];
 let HERO=null,BIGDOG=Math.random()<1/55;
+const HEROART=`<svg class="heroart" viewBox="0 0 390 190" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="hw1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1fa0ff"/><stop offset=".5" stop-color="#4be0d0"/><stop offset="1" stop-color="#5b6cff"/></linearGradient><linearGradient id="hst" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f8fc"/><stop offset=".5" stop-color="#9fb0c4"/><stop offset="1" stop-color="#4a5a70"/></linearGradient><linearGradient id="hfd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--bg)" stop-opacity="0"/><stop offset="1" stop-color="var(--bg)"/></linearGradient></defs>
+<g fill="none" stroke="#35c4ff" stroke-width="2"><circle class="rp" cx="195" cy="112" r="60"/><circle class="rp" cx="195" cy="112" r="60"/><circle class="rp" cx="195" cy="112" r="60"/></g>
+<g class="w2" opacity=".5"><path d="M-40 140c40 0 40-18 80-18s40 18 80 18 40-18 80-18 40 18 80 18 40-18 80-18 40 18 80 18 40-18 80-18V190H-40z" fill="url(#hw1)"/></g>
+<g class="w1" opacity=".85"><path d="M-40 156c40 0 40-14 80-14s40 14 80 14 40-14 80-14 40 14 80 14 40-14 80-14 40 14 80 14 40-14 80-14V190H-40z" fill="url(#hw1)"/></g>
+<g><rect x="55" y="108" width="280" height="9" rx="4.5" fill="url(#hst)"/><rect x="60" y="86" width="14" height="53" rx="4" fill="url(#hst)"/><rect x="76" y="94" width="10" height="37" rx="3" fill="url(#hst)"/><rect x="316" y="86" width="14" height="53" rx="4" fill="url(#hst)"/><rect x="304" y="94" width="10" height="37" rx="3" fill="url(#hst)"/><rect x="40" y="101" width="14" height="23" rx="3" fill="#6b7d94"/><rect x="336" y="101" width="14" height="23" rx="3" fill="#6b7d94"/>
+<path d="M205 44l-26 40h20l-8 26 30-44h-20z" fill="#fff" opacity=".95"/></g>
+<rect x="0" y="120" width="390" height="70" fill="url(#hfd)"/></svg>`;
 const LOGO='<svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--l1)"/><stop offset="1" style="stop-color:var(--l2)"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#lg)"/><g fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round"><path d="M176 170v172M336 170v172M118 204v104M394 204v104M176 256h160"/></g></svg>';
 function viewLanding(){const p=S.profile,n=p&&p.name?`, ${BIGDOG?'Big Dog':p.name}`:'',h=new Date().getHours();const lines=LINES;if(HERO==null)HERO=Math.floor(Math.random()*lines.length);
-  if(!p)return `<section class="landing"><div class="logo">${LOGO}</div><p class="eyebrow">Welcome</p><h1 class="hero">Let\u2019s build your log.</h1><p class="upnext">Set up takes a minute. Everything stays on this device.</p><button class="btn big" data-act="enter">Get started</button></section>`;
+  if(!p)return `<section class="landing">${HEROART}<div class="logo">${LOGO}</div><p class="eyebrow">Welcome</p><h1 class="hero">Let\u2019s build your log.</h1><p class="upnext">Set up takes a minute. Everything stays on this device.</p><button class="btn big" data-act="enter">Get started</button></section>`;
   const t=today(),ws=monday(t),act=[...Array(7)].filter((_,i)=>isActive(S.sessions[addDays(ws,i)])).length,tot=sessDates().filter(d=>isActive(S.sessions[d])).length,rec=nextPlan();
   const eyebrow=(h<5?'Late night grind':h<12?'Rise and train':h<17?'Midday power':'Evening session')+n;
-  return `<section class="landing"><div class="logo">${LOGO}</div>${p.photo?`<div>${avatarHTML(p.photo,p.name,64)}</div>`:''}<p class="eyebrow">${esc(eyebrow)}</p><h1 class="hero">${esc(lines[HERO](n))}</h1>
+  return `<section class="landing">${HEROART}<div class="logo">${LOGO}</div>${p.photo?`<div>${avatarHTML(p.photo,p.name,64)}</div>`:''}<p class="eyebrow">${esc(eyebrow)}</p><h1 class="hero">${esc(lines[HERO](n))}</h1>
    <div class="landstats"><div><b>${act}/${p.target||3}</b><span>active days this week</span></div><div><b>${tot}</b><span>workouts logged</span></div></div>
    <p class="upnext">${isActive(S.sessions[t])?'Logged today. Nice work.':`Up next: <b>Day ${rec} \u00b7 ${esc(PLAN[rec].name)}</b>`}</p>
    <button class="btn big" data-act="enter">Let\u2019s go</button></section>`}
