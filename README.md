@@ -93,3 +93,14 @@ A fourth plan day for home: jump rope intervals, two 5 lb dumbbells, a bench and
 - Sessions you start from a suggestion are remembered. Do the same one 3 times in 8 weeks and the app offers to add it to your rotation as Day D, E, F... Add it and it joins "Up next" after A, B, C.
 - A day you added that hasn't come up in 8 weeks is offered for removal ("Remove" or "Keep it", and it won't ask again for 4 weeks).
 - The add-exercise and swap pop-ups now keep a fixed height so they don't jump as the list filters.
+
+## Your own pace (v23)
+- Ticking a set now records the time. After 3 workouts with ticked sets (or imported watch durations), suggested-session lengths use your median minutes per set. Until then they use an estimate of 2.4 min per set plus 1 min per exercise.
+
+## Workout categories (v24)
+- The Log tab now sorts starting a workout into categories: Smart (learning suggestions), My days (A, B, C, H and days you added), At home (Home workout, Calisthenics, Warm-up flow, Stretch and recover, Mobility + core), Basics (Push, Pull, Upper, Lower), Try new (a sampler of exercises you've never logged, a skills starter, mobility you skip), and Free weights (full body, upper, lower, kettlebell day).
+- Your last category is remembered. Walk/cardio and Empty workout are always at the bottom.
+
+## Apex theme (v25)
+- The app now has a single theme, Apex: ink-black ground (or cool lavender-white in light mode), a hot ember accent, and a fire-to-water iridescent sweep on buttons and the top edge. The theme picker, Classic, Mermaid and Miami Vice are gone.
+- New greetings about building a dream physique, a time-of-day eyebrow ("Rise and train", "Midday power"), a finish message after each workout, and a new lightning-and-barbell app icon. Re-add the app to your home screen to pick up the new icon.
