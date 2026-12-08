@@ -108,3 +108,17 @@ A fourth plan day for home: jump rope intervals, two 5 lb dumbbells, a bench and
 ## Water and steel (v26)
 - Apex now leans water and steel: deep navy ground, cool steel surfaces, electric azure accent, and an iridescent sweep of aqua, sky and silver.
 - Graphics: an animated welcome banner (a steel barbell and lightning bolt over rolling waves with rippling rings), a wave underline under every page heading, a faint steel hatch and glow behind the app, ripple rings on "ready to move up" cards, and a new water-and-steel app icon. Motion turns off with Reduce Motion.
+
+## Beginner calisthenics (v27)
+- Two new days in My days and At home: Day N, Beginner calisthenics 1 (squat, incline push-up, glute bridge, reverse lunge, bird dog, calf raise, plank) and Day P, Beginner calisthenics 2 (superman hold, bench dip, wall sit, knee push-up, glute bridge, dead bug, side plank). About 35 minutes each.
+- Five new exercises, each with step-by-step directions, "watch for" tips and an animated sketch: reverse lunge, wall sit, standing calf raise (bodyweight), superman hold, bench dip.
+
+## Progression (v28)
+- No fixed calendar. Inside any workout, an exercise shows "Ready to move up" when you hit the top of its rep or seconds range on every set in your last two workouts. If there is a harder version (wall → incline → knee → full push-up, squat → reverse lunge → Bulgarian split squat, glute bridge → hip thrust, bird dog → dead bug → hollow hold) one tap switches to it. Otherwise it asks for 2 more reps or 5 more seconds.
+- This works the same on the beginner days, Home workout and any other day. The Skills tab still tracks the longer ladders.
+
+## Move-up suggestions for weights and days (v29)
+- Weights: reach the top of the rep range on every set in two workouts in a row (or go far above it in one) and the exercise suggests a 2 to 10% heavier weight, rounded to 2.5 lb (smaller for small muscles). If the smallest jump would be more than 10%, it suggests adding reps or slowing the lowering first.
+- Bodyweight with very high reps (20+) and no harder version: suggests slower lowering, pauses or one-sided versions instead of more reps.
+- A day is flagged "getting easy" when most exercises hit the top of the range in your last two workouts of it, with a one-tap start for the next day (A to B to C, Beginner 1 to Beginner 2 to Home workout).
+- Sources are listed in Me > How move-up suggestions work: ACSM position stand on progression models (2009) and Schoenfeld et al. (2021).

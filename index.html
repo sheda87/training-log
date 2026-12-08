@@ -327,9 +327,11 @@ const LIB=[
 ['kb-swing','Kettlebell swing','Hinge & glutes','wr','Kettlebell','','kb-deadlift,db-rdl'],
 ['hip-thrust','Hip thrust','Hinge & glutes','wr','Machine or bench','','glute-bridge,db-rdl'],
 ['glute-bridge','Glute bridge','Hinge & glutes','br','Bodyweight','','hip-thrust,db-rdl'],
+['superman','Superman hold','Hinge & glutes','br','Mat','','glute-bridge,bird-dog'],
 ['chest-press-machine','Chest press (machine)','Push','wr','Machine','es','pec-deck,lateral-raise'],
 ['db-bench','Dumbbell bench press','Push','wr','Dumbbells','es','pec-deck,chest-press-machine'],
 ['incline-pushup','Incline push-up','Push','br','Bodyweight','es','pec-deck,lateral-raise'],
+['bench-dip','Bench dip','Push','br','Bench or sturdy chair','es','incline-pushup,triceps-pushdown'],
 ['db-shoulder-press','Dumbbell shoulder press','Push','wr','Dumbbells','es','lateral-raise,shoulder-press-machine'],
 ['shoulder-press-machine','Shoulder press (machine)','Push','wr','Machine','es','lateral-raise'],
 ['lateral-raise','Lateral raise','Push','wr','Dumbbells','s','face-pull'],
@@ -357,6 +359,9 @@ const LIB=[
 ['negative-pullup','Negative pull-up','Pull','br','Pull-up bar','es','inverted-row,assisted-pullup'],
 ['pullup','Pull-up','Pull','br','Pull-up bar','es','negative-pullup,assisted-pullup,lat-pulldown'],
 ['bw-squat','Bodyweight squat','Legs','br','Bodyweight','k','leg-press,goblet-squat'],
+['reverse-lunge','Reverse lunge','Legs','br','Bodyweight','k','split-squat,bw-squat'],
+['wall-sit','Wall sit','Legs','tm','Wall','k','bw-squat,deep-squat-hold'],
+['bw-calf-raise','Standing calf raise (bodyweight)','Legs','br','Bodyweight','a','calf-raise'],
 ['bulgarian-split-squat','Bulgarian split squat','Legs','br','Bench','ka','split-squat,bw-squat'],
 ['box-pistol-squat','Box pistol squat','Legs','br','Bench','k','bulgarian-split-squat,split-squat'],
 ['pistol-squat','Pistol squat','Legs','br','Bodyweight','ka','box-pistol-squat,bulgarian-split-squat'],
@@ -437,6 +442,11 @@ const GUIDE={
 'negative-pullup':['lats,biceps','mid-back,forearms,abs,delts-rear',"Use a box or step to get your chin over a pull-up bar. Grip a little wider than your shoulders with your palms facing away.|Take your feet off the box and hold the top for a second with your shoulders pulled down.|Lower yourself as slowly as you can, aiming for 3 to 5 seconds, until your arms are straight.|Step back up and repeat.","Do not drop quickly. The slow lowering is what builds the strength.|End the set when you can no longer control the lowering.|Keep your shoulders away from your ears at the bottom. Rest between reps."],
 'pullup':['lats,biceps','mid-back,forearms,abs,delts-rear',"Grip a bar a little wider than your shoulders with your palms facing away. Hang with straight arms and your shoulders pulled down.|Squeeze your glutes and lightly tuck your legs in front of you.|Pull your elbows down toward your ribs until your chin clears the bar.|Lower slowly until your arms are straight before the next rep.","Do not kick or swing to get up. Start each rep from a still hang.|Go all the way down. Half reps hide weaknesses.|If your elbows hurt, go back to negatives or inverted rows."],
 'bw-squat':['quads,glutes','hamstrings,adductors,abs',"Stand with your feet shoulder width apart, toes turned out slightly, and your arms by your sides.|Brace your abs. Push your hips back and bend your knees as you raise your arms in front of you for balance.|Sit down until your thighs are about parallel to the floor, keeping your chest up and your heels flat.|Push the floor away to stand up tall and squeeze your glutes.","Keep your knees tracking over your toes. Do not let them cave in.|Keep your heels down. Put a thin plate under them if they lift.|Go only as deep as you can with a flat back."],
+'reverse-lunge':['quads,glutes','hamstrings,adductors,abs',"Stand tall with your feet together and your hands on your hips or in front of your chest.|Step one foot straight back about one long stride, landing on the ball of that foot.|Bend both knees and lower your back knee toward the floor until both knees are about 90 degrees. Your front heel stays flat.|Push through your front foot to bring the back foot forward and stand tall. Finish all reps on one leg, then switch.","Keep your front knee over your ankle, not far past your toes.|Keep your chest up and your hips square to the front.|Hold a wall or chair with one hand if you wobble.|Take a shorter step or skip the knee-bend depth if your front knee hurts."],
+'wall-sit':['quads,glutes','calves,abs',"Stand with your back flat against a wall and your feet about two foot-lengths in front of you.|Slide your back down the wall until your knees are bent about 90 degrees and your thighs are close to level with the floor.|Rest your hands on your thighs, not on your knees. Keep your back flat on the wall and your heels flat.|Hold for the time on the timer, breathing steadily. Press up the wall to stand.","Do not let your knees drift past your toes. Walk your feet out farther if they do.|Do not push your hands on your thighs to hold yourself up.|Stop and stand if your knees hurt or you feel dizzy.|Start with 15 to 20 seconds and add 5 seconds each week."],
+'bw-calf-raise':['calves','',"Stand tall with your feet hip width apart. Rest a hand on a wall or counter for balance.|Press through the balls of your feet and lift your heels as high as you can.|Pause for one second at the top.|Lower your heels slowly over about 3 seconds.","Do not roll to the outsides of your feet. Keep your weight over the big toe.|Go slowly on the way down. That part builds the strength.|Hold light support only. Do not lean on the wall.|Stand on a stair edge with your heels hanging off for a harder version."],
+'superman':['lower-back,glutes','hamstrings,traps',"Lie face down on a mat with your arms stretched out in front of you and your legs straight. Rest your forehead on the mat.|Keep your neck long and look at the floor. Squeeze your glutes.|Lift your arms, chest and legs a few inches off the floor at the same time.|Hold for 2 seconds, then lower slowly. Repeat.","Lift only as high as feels comfortable. A small lift is enough.|Do not crank your head back to look forward.|Do not use jerky swings to get up. Move slowly.|If your lower back pinches, lift just the arms or just the legs."],
+'bench-dip':['triceps','chest,delts-front',"Sit on the edge of a sturdy bench or chair and put your hands next to your hips, fingers pointing forward.|Walk your feet out and slide your hips off the front so your weight is on your hands. Keep your legs bent for easier, or straight for harder.|Bend your elbows straight back and lower your hips until your elbows are about 90 degrees.|Press through your palms to straighten your arms.","Keep your hips close to the bench. Do not drift far away from it.|Keep your elbows pointing straight back, not out to the sides.|Do not let your shoulders roll forward or sink toward your ears. Stop at 90 degrees.|Make sure the bench is stable. Put it against a wall. Skip this one if your shoulders or elbows hurt."],
 'bulgarian-split-squat':['quads,glutes','hamstrings,adductors,abs',"Stand about two steps in front of a bench, facing away from it. Rest the top of your back foot on the bench.|Keep your front foot flat and your chest tall. Hold on to something for balance at first.|Bend both knees and lower straight down until your front thigh is about parallel to the floor.|Push through your front heel to stand. Finish your reps, then switch legs.","If your front knee runs far past your toes, step the front foot farther forward.|Do not lean far forward or let your front knee cave in.|Use a low bench and no weight until it feels steady."],
 'box-pistol-squat':['quads,glutes','hamstrings,abs,calves',"Stand with your back to a box or bench about knee height. Stand on one leg with the other leg held out in front.|Reach your arms forward for balance and sit back slowly toward the box on your standing leg.|Lightly touch the box without dropping onto it. Keep your extended leg off the floor.|Push through your heel to stand back up. Finish your reps, then switch legs.","Control the lowering. If you drop onto the box, use a higher one.|Keep your knee tracking over your toes.|Hold on to a rack or doorframe at first if balance is a problem."],
 'pistol-squat':['quads,glutes','hamstrings,abs,calves',"Stand on one leg with the other leg extended in front of you. Hold your arms forward for balance.|Brace your abs and sit back and down on your standing leg, keeping your heel flat.|Lower as far as you can control, then push through your heel to stand.|Finish your reps, then switch legs.","Try this only after box pistol squats feel easy. It needs good ankle and hip mobility.|Do not collapse at the bottom or bounce out of it.|Stop if you feel sharp knee pain."],
@@ -601,7 +611,7 @@ function diagramHTML(id){const D=POSE[id];if(!D)return'';
   const alt=`${exById(id).name} diagram: ${fr.map(F=>F.lab).join(', then ')}`;
   return `<figure class="dgm"><svg viewBox="0 0 ${TW} 146" role="img" aria-label="${esc(alt)}">${g}</svg><figcaption class="note">Start and end positions. The written steps below have the details.</figcaption></figure>`}
 /* ---------- animated diagrams ---------- */
-const NOANIM=new Set(['arm-circles','ninety-ninety']),DANCH={'incline-pushup':'W','calf-stretch':'W','wall-pushup':'W','box-pistol-squat':'A','pullup':'W','negative-pullup':'W','hanging-knee-raise':'W','hanging-leg-raise':'W'},
+const NOANIM=new Set(['arm-circles','ninety-ninety']),DANCH={'bw-calf-raise':'T','bench-dip':'H','incline-pushup':'W','calf-stretch':'W','wall-pushup':'W','box-pistol-squat':'A','pullup':'W','negative-pullup':'W','hanging-knee-raise':'W','hanging-leg-raise':'W'},
   DCH=[['H','Sh'],['Sh','Hd'],['H','K'],['K','A'],['A','T'],['H','fK'],['fK','fA'],['fA','fT'],['Sh','E'],['E','W'],['Sh','E2'],['E2','W2']];
 function dgNamed(s){const P={H:s.H,Sh:s.Sh,Hd:s.Hd,K:s.n.K,A:s.n.A,T:s.n.T};
   if(s.far){P.fK=s.far.K;P.fA=s.far.A;P.fT=s.far.T}if(s.a1){P.E=s.a1.E;P.W=s.a1.W}if(s.a2){P.E2=s.a2.E;P.W2=s.a2.W}return P}
@@ -698,6 +708,11 @@ const POSE={
 'negative-pullup':[['1 Start with chin over the bar',{f:60,sh:-8,hand:['sh',7,-3],lift:43,eq:[['hbarAt',16]]}],['2 Lower slowly to a hang',{f:60,sh:-8,hand:['sh',6,-38.5],lift:8,eq:[['hbarAt',16]]}]],
 'pullup':[['1 Dead hang',{f:60,sh:-8,hand:['sh',6,-38.5],lift:8,eq:[['hbarAt',16]]}],['2 Chin over the bar',{f:60,sh:-8,hand:['sh',7,-3],lift:43,eq:[['hbarAt',16]]}]],
 'bw-squat':[['1 Arms forward, stand tall',{ua:80,fa:85}],['2 Sit back and down',{t:25,th:95,sh:-35,ua:80,fa:85}]],
+'reverse-lunge':[['1 Stand tall',{th:2,sh:0,th2:-2,gl:1,gs:-1,f2:90,ua:10,fa:100}],['2 Step back, lower the back knee',{t:4,th:85,sh:-5,th2:-15,gl:1,gs:-1,f2:45,ua:10,fa:100}]],
+'wall-sit':[['1 Back flat on the wall',{ua:0,fa:0,eq:[['wall',-8]]}],['2 Slide down, thighs near level',{th:88,sh:0,f:90,hand:['hip',20,-3],eq:[['wall',-8]]}]],
+'bw-calf-raise':[['1 Feet flat, hand on a wall',{hand:['sh',16,10],eq:[['wallAt','w',4]]}],['2 Rise onto the balls of your feet',{f:12,hand:['sh',16,10],eq:[['wallAt','w',4]]}]],
+'superman':[['1 Face down, arms long',{t:88,th:-88,sh:-88,f:-90,ua:90,fa:90}],['2 Lift arms, chest and legs',{t:76,th:-98,sh:-100,f:-90,ua:104,fa:104}]],
+'bench-dip':[['1 Arms straight, hips off the bench',{th:60,sh:60,f:20,hand:['g',-9,24],eq:[['bench',-40,34,24]]}],['2 Elbows back to 90 degrees',{th:78,sh:78,f:20,hand:['g',-9,24],eq:[['bench',-40,34,24]]}]],
 'bulgarian-split-squat':[['1 Back foot on the bench',{th:0,sh:0,th2:-45,sh2:-64,f2:-90,eq:[['bench',-60,30,24]]}],['2 Lower straight down',{t:8,th:85,sh:-5,th2:-10,sh2:-139.5,f2:-90,eq:[['bench',-38,30,24]]}]],
 'box-pistol-squat':[['1 Stand on one leg',{th2:75,sh2:75,ua:80,fa:80,eq:[['step',-34,28,20]]}],['2 Sit back to the box',{t:35,th:95,sh:-35,th2:85,sh2:85,ua:80,fa:80,eq:[['step',-22.2,28,20]]}]],
 'pistol-squat':[['1 Stand on one leg',{th2:75,sh2:75,ua:80,fa:80}],['2 Sit all the way down',{t:45,th:112,sh:-52,th2:85,sh2:85,ua:80,fa:80}]],
@@ -724,6 +739,8 @@ const PLAN={
  A:{name:'Machines + hinge',items:[['leg-press',3,'8–12'],['chest-press-machine',3,'8–12'],['lat-pulldown',3,'8–12'],['db-rdl',3,'8–10'],['plank',2,'30–45 sec'],['pallof-press',2,'10 each side'],['hip-flexor-stretch',2,'30 sec each side']]},
  B:{name:'Intro to free weights',items:[['goblet-squat',3,'8–10'],['seated-cable-row',3,'8–12'],['db-shoulder-press',3,'8–10'],['kb-deadlift',3,'8–10'],['dead-bug',2,'8 each side'],['bird-dog',2,'8 each side'],['thoracic-rotation',2,'8 each side']]},
  C:{name:'Mixed day',items:[['leg-press',3,'10–12'],['incline-pushup',3,'6–12'],['db-row',3,'8–12'],['hip-thrust',3,'8–12'],['farmers-carry',3,'30–40 sec'],['side-plank',2,'20 sec each side'],['hamstring-stretch',2,'30 sec each side']]},
+ N:{name:'Beginner calisthenics 1',desc:'No gym needed. Squat, push, lunge and core basics. About 35 minutes. Moves you up when you hit the top reps twice.',items:[['bw-squat',3,'10–15'],['incline-pushup',3,'6–12'],['glute-bridge',3,'12–15'],['reverse-lunge',2,'8 each leg'],['bird-dog',2,'8 each side'],['bw-calf-raise',2,'15'],['plank',2,'20–30 sec']]},
+ P:{name:'Beginner calisthenics 2',desc:'Back, arms, legs and core basics. Needs a bench or sturdy chair. About 35 minutes. Moves you up when you hit the top reps twice.',items:[['superman',3,'10'],['bench-dip',3,'6–10'],['wall-sit',3,'20–30 sec'],['knee-pushup',3,'6–12'],['glute-bridge',2,'12–15'],['dead-bug',2,'8 each side'],['side-plank',2,'15–20 sec each side']]},
  H:{name:'Home workout',desc:'5 lb dumbbells, jump rope, a bench and bodyweight. Uses your Skills steps.',items:[['jump-rope',1,'5 min: 30 sec on, 30 sec off'],['@legs',3,''],['hip-thrust',3,'15, shoulders on the bench, 5 lb on your hips'],['db-rdl',3,'12–15, slow'],['@push',3,''],['db-row',3,'12–15 each side, hand on the bench'],['db-bench',2,'15–20 with 5 lb'],['db-reverse-fly',2,'12–15'],['@core',3,''],['@mob',2,'']]}
 };
 
@@ -883,7 +900,7 @@ function pickerHTML(){let cat=S.cat;if(!cat){try{cat=localStorage.getItem('train
   let body='';
   if(cat==='smart')body=sugHTML();
   else if(cat==='mine')body=`<div class="stack">${Object.entries(PLAN).map(([k,p])=>planCard(k,p,rec)).join('')}</div>`;
-  else if(cat==='home')body=`<div class="stack">${planCard('H',PLAN.H,rec)}${Object.entries(TPL).filter(([k,t])=>t.cat==='home').map(([k,t])=>tplCard(k,t,pc)).join('')}<button class="plan" data-act="start:mob"><span class="ltr">~</span><span><strong>Mobility + core day</strong><small>About 25 minutes with core work. Counts as an active day</small></span></button></div>`;
+  else if(cat==='home')body=`<div class="stack">${planCard('N',PLAN.N,rec)}${planCard('P',PLAN.P,rec)}${planCard('H',PLAN.H,rec)}${Object.entries(TPL).filter(([k,t])=>t.cat==='home').map(([k,t])=>tplCard(k,t,pc)).join('')}<button class="plan" data-act="start:mob"><span class="ltr">~</span><span><strong>Mobility + core day</strong><small>About 25 minutes with core work. Counts as an active day</small></span></button></div>`;
   else if(cat==='new'){S.tplDyn=newTpls();body=`<div class="stack">${Object.entries(S.tplDyn).map(([k,t])=>tplCard(k,t,pc)).join('')}</div>`}
   else body=`<div class="stack">${Object.entries(TPL).filter(([k,t])=>t.cat===cat).map(([k,t])=>tplCard(k,t,pc)).join('')}</div>`;
   return chips+body+`<h2 style="margin:10px 0 0">Something else</h2><div class="stack"><button class="plan" data-act="start:walk"><span class="ltr">↗</span><span><strong>Walk or cardio only</strong><small>A 20 minute walk counts as a win</small></span></button><button class="plan" data-act="start:blank"><span class="ltr">+</span><span><strong>Empty workout</strong><small>Pick your own exercises</small></span></button></div>`}
@@ -900,7 +917,7 @@ function promoBanner(){const dis=S.sugDis||{},now=Date.now(),ok=k=>!dis[k]||now-
     h+=`<div class="banner">You have done <b>${esc((se.title||'').replace('Suggested · ',''))}</b> ${v.n} times. Add it to your rotation as a permanent day? <button class="btn sm" data-act="promo:${esc(sig)}">Add as a day</button> <button class="link" style="min-height:0;padding:0" data-act="nopromo:${esc(sig)}">Not now</button></div>`;break}
   for(const[k,m]of Object.entries(my)){const used=sessDates().filter(d=>S.sessions[d].plan===k).pop(),age=daysAgo(used||m.since||today());
     if(age>56&&ok('d:'+k)){h+=`<div class="banner">Day ${k} · ${esc(m.name)} has not come up in ${Math.round(age/7)} weeks. <button class="btn sm" data-act="demote:${k}">Remove from rotation</button> <button class="link" style="min-height:0;padding:0" data-act="keepday:${k}">Keep it</button></div>`;break}}
-  return h}
+  return h+dayUpBanner()}
 function promoteSig(sig){const my=S.myDays=S.myDays||{},k=MYL.find(l=>!my[l]);if(!k)return;
   const d=sessDates().filter(x=>S.sessions[x].sug===sig).pop(),se=d&&S.sessions[d];if(!se)return;
   const items=(se.entries||[]).filter(e=>!e.rt).map(e=>[e.ex,Math.max(1,e.sets.length),e.target||'']);if(items.length<3)return;
@@ -1301,16 +1318,53 @@ function viewToday(){
     <textarea id="snote" data-b="snote" placeholder="Notes: what felt strong, what to change next time" aria-label="Workout notes">${esc(ses.note||'')}</textarea></div>
     <button class="link bad" data-act="delsession">${S.confirmDel?'Tap again to delete this workout':'Delete this workout'}</button>`}
 
+const HARDER={'wall-pushup':'incline-pushup','incline-pushup':'knee-pushup','knee-pushup':'pushup','bw-squat':'reverse-lunge','reverse-lunge':'bulgarian-split-squat','glute-bridge':'hip-thrust','bird-dog':'dead-bug','dead-bug':'hollow-hold'};
+const tgtHi=t=>{const m=(t||'').match(/(\d+)\D+(\d+)/)||(t||'').match(/(\d+)/);return m?+(m[2]||m[1]):0};
+const SMALL_MUSCLE=new Set(['biceps','triceps','delts-side','delts-rear','forearms','calves','abs','obliques']);
+const SRC='<a href="https://pubmed.ncbi.nlm.nih.gov/19204579/" target="_blank" rel="noopener">ACSM position stand</a>';
+const metHi=(x,tm,hi)=>(tm?(x.s||0):(x.r||0))>=hi;
+function wrNudge(e,hi,rc){/* weights: top of range on every set in two workouts in a row, or reps far above the range */
+  if(!hi||!rc.length)return'';const k0=okSets(rc[0].e);if(k0.length<2)return'';
+  const two=rc.length>=2&&rc.every(r=>{const k=okSets(r.e);return k.length>=2&&k.every(x=>metHi(x,false,hi))}),vh=k0.every(x=>(x.r||0)>=hi+4);
+  if(!two&&!vh)return'';
+  const ws=k0.map(x=>+x.w||0).filter(Boolean).sort((a,b)=>a-b),w=ws.length?ws[Math.floor(ws.length/2)]:0,g=guideFor(e.ex),small=g&&SMALL_MUSCLE.has((g[0]||'').split(',')[0]),
+    pct=vh&&!two?(small?.05:.1):(small?.025:.05);
+  if(!w)return`<div class="up"><b>Ready for more weight</b><br>You hit ${hi} reps on every set. Add a small amount of weight (2 to 10%).<br><span class="note">Source: ${SRC}</span></div>`;
+  const inc=Math.max(2.5,Math.round(w*pct/2.5)*2.5),nw=w+inc,real=Math.round(inc/w*100);
+  if(real>10)return`<div class="up"><b>Almost ready for more weight</b><br>${two?`You hit ${hi} reps on every set in your last two workouts.`:`Your reps are well above the ${hi} target.`} The next weight (${nw} lb) is a ${real}% jump, which is more than the 2 to 10% guideline. Add a few reps or slow the lowering to 3 seconds first, then step up when it feels easy. Small plates or a lighter-step machine pin make this easier.<br><span class="note">Source: ${SRC}</span></div>`;
+  return`<div class="up"><b>Ready for more weight</b><br>${two?`You hit ${hi} reps on every set in your last two workouts.`:`Your reps are well above the ${hi} target.`} Try <b>${nw} lb</b> (+${inc} lb, about ${real}%). Aim for the low end of your rep range at the new weight. The guideline is a 2 to 10% jump, smaller for small muscles.<br><span class="note">Source: ${SRC}</span></div>`}
+function progNudge(e,ei){/* hit the top of the range in your last two workouts: move up, or ask for a little more */
+  if(e.sets&&okSets(e).length)return'';
+  const hi=tgtHi(e.target),rc=recentEntries(e.ex,3).filter(r=>r.d<S.date).slice(0,2);
+  if(e.type==='wr')return wrNudge(e,hi,rc);
+  if(!(e.type==='br'||e.type==='tm')||!hi||!rc.length)return'';
+  const tm=e.type==='tm',u=tm?'sec':'reps',nx=HARDER[e.ex],nxe=nx&&exById(nx),k0=okSets(rc[0].e),
+    two=rc.length>=2&&rc.every(r=>{const k=okSets(r.e);return k.length>=2&&k.every(x=>metHi(x,tm,hi))}),
+    vh=!tm&&k0.length>=2&&k0.every(x=>(x.r||0)>=Math.max(20,hi+5));
+  if(!two&&!vh)return'';
+  const why=two?`You hit ${hi} ${u} on every set in your last two workouts.`:`You did ${Math.min(...k0.map(x=>x.r||0))}+ reps on every set.`;
+  if(nxe&&!conflict(nxe))return`<div class="up"><b>Ready to move up</b><br>${why} Next step: <b>${esc(nxe.name)}</b>. <button class="btn sm" style="margin-top:6px" data-act="levelup:${ei}:${esc(nx)}">Switch to ${esc(nxe.name)}</button></div>`;
+  if(vh)return`<div class="up"><b>Make it harder, not longer</b><br>${why} Over 20 reps is a lot. Try a 3 second lowering phase, a 2 second pause at the hardest point, or a one-sided version, and stop when it feels hard. Lighter loads build muscle about as well when sets end close to failure (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7927075/" target="_blank" rel="noopener">Schoenfeld 2021</a>).</div>`;
+  return`<div class="up"><b>Ready for a little more</b><br>${why} Aim for <b>${hi+(tm?5:2)} ${u}</b> this time.</div>`}
+const NEXT_DAY={A:'B',B:'C',N:'P',P:'H'};
+function dayUpBanner(){const dis=S.sugDis||{},now=Date.now(),T=today();
+  for(const[k,nx]of Object.entries(NEXT_DAY)){if(!PLAN[k]||!PLAN[nx]||(dis['u:'+k]&&now-dis['u:'+k]<28*864e5))continue;
+    const ds=sessDates().filter(d=>d<T&&S.sessions[d].plan===k&&isActive(S.sessions[d])).slice(-2);if(ds.length<2)continue;
+    const frac=ds.map(d=>{const es=(S.sessions[d].entries||[]).filter(e=>!e.rt&&okSets(e).length);if(es.length<4)return 0;
+      return es.filter(e=>{const hi=tgtHi(e.target),tm=e.type==='tm',k2=okSets(e);return hi&&k2.length>=2&&k2.every(x=>metHi(x,tm,hi))}).length/es.length});
+    if(frac.every(f=>f>=.6))return`<div class="banner">Day ${k} is getting easy. You hit the top of the range on most exercises in your last two ${esc(PLAN[k].name)} workouts. Ready for <b>Day ${nx} · ${esc(PLAN[nx].name)}</b>? <button class="btn sm" data-act="start:${nx}">Start Day ${nx}</button> <button class="link" style="min-height:0;padding:0" data-act="noup:${k}">Not now</button></div>`}
+  return''}
 function entryHTML(e,ei){
   const ex=exById(e.ex)||{joints:[],alts:[]},bad=(ex.joints||[]).filter(j=>S.rest[j]),last=lastTime(e.ex,S.date),ls=last?okSets(last.entry):[],F=FIELDS[e.type];
   let hint='';
   if(last){hint=`Last time (${fmtD(last.date)}): <b>${esc(ls.map(fmtSet(e.type)).join(', '))}</b>`;
-    const up=(e.target||'').match(/(\d+)\D+(\d+)/);if(e.type==='wr'&&up&&ls.length&&ls.every(s=>(s.r||0)>=+up[2]))hint+=`<br>You hit ${up[2]} reps on every set. Try a small bump, +2.5 to 5 lb.`}
+}
   else hint=`First time logging this. Start light and focus on form.`;
   const best=bestBefore(e.ex,S.date),t=topOf(e),pr=best!=null&&t!=null&&t>best&&(e.type==='wr'||e.type==='br'||e.type==='wt');
   return `<section class="card ex stack"><div class="row between"><div class="grow"><h3><button class="exname" data-act="info:${esc(e.ex)}">${esc(e.name)}</button> ${pr?'<span class="pr">New best</span>':''}</h3>
    <div class="meta">${esc(ex.equip||'')}${e.target?` · target ${esc(e.target)}`:''}</div></div></div>
    ${e.from?`<div class="note">Swapped from ${esc(e.from)} (joint resting)</div>`:''}
+   ${e.up?`<div class="note">Moved up from ${esc(e.up)}. Start easy and focus on form.</div>`:''}${progNudge(e,ei)}
    ${bad.length?(()=>{const sg=suggestFor(ex,1)[0];return `<div class="flag">${bad.map(b=>b[0].toUpperCase()+b.slice(1)).join(' and ')} resting. ${sg?`Suggested: <b>${esc(sg.name)}</b>. ${esc(whyText(sg))}. <button class="link" style="min-height:0;padding:0" data-act="swapto:${ei}:${esc(sg.id)}">Swap to ${esc(sg.name)}</button>`:'No safe swap in your library, so skip it today.'}</div>`})():''}
    ${noteExHTML(e.ex)}
    <div class="hint">${hint}</div>
@@ -1521,6 +1575,8 @@ function viewMe(){const p=S.profile;
    ${restChips()}${swapPreviewHTML()}
    <div class="chips"><button class="chip" data-act="togglehints" aria-pressed="${hintsOn()}">Let my notes suggest changes</button></div>
    <p class="note">When on, words like “sore knee” or “tired” in your journal and workout notes can suggest resting a joint or taking a lighter day. You always confirm.</p></div>
+  <div class="card stack"><h2>How move-up suggestions work</h2><p class="note">When you reach the top of an exercise's rep range on every set in two workouts in a row, the app suggests moving up: a 2 to 10% heavier weight (smaller for small muscles like arms and calves, larger for big lifts), a harder variation, or a few more reps or seconds. If your reps run far above the range, it suggests making sets harder instead of longer. A day is called "getting easy" when most exercises hit the top of the range in your last two workouts of that day. These are guidelines, not medical advice. Your own form and how you feel come first.</p>
+  <p class="note">Sources: <a href="https://pubmed.ncbi.nlm.nih.gov/19204579/" target="_blank" rel="noopener">ACSM position stand, Progression models in resistance training for healthy adults (2009)</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7927075/" target="_blank" rel="noopener">Schoenfeld et al., Loading recommendations for muscle strength, hypertrophy and local endurance (2021)</a>.</p></div>
   <div class="card stack"><h2>Mobility</h2><p class="note">Routines you can add to any workout, or do on their own: a 10 minute warm-up, a 6 minute core finisher, a 5 minute cooldown, and a 25 minute mobility + core day. Dynamic moves go before lifting and longer holds go after. Find the buttons on the Log tab.</p>
    <div class="chips"><button class="chip" data-act="automob" aria-pressed="${!!S.profile.autoWarm}">Start workouts with a ${MOB.warm.min} min warm-up</button></div>
    <p class="note">${MOB.warm.name}: ${MOB.warm.items.map(i=>exById(i[0]).name).join(', ')}.<br>Cooldown: ${MOB.cool.items.map(i=>exById(i[0]).name).join(', ')}.</p></div>
@@ -1621,6 +1677,8 @@ document.addEventListener('click',async ev=>{
   case'dgtoggle':DGA.paused=!DGA.paused;el.textContent=DGA.paused?'Play':'Pause';el.setAttribute('aria-pressed',String(DGA.paused));break;
   case'automob':S.profile.autoWarm=!S.profile.autoWarm;saveApp();render(true);break;
   case'goal':{const n=+arg;$('#pf-target').value=n;el.parentNode.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c===el)));if(S.profile){S.profile.target=n;saveApp()}break}
+  case'noup':S.sugDis[`u:${arg}`]=Date.now();saveApp();render(true);break;
+  case'levelup':{const[ei,id]=arg.split(':'),old=cur().entries[+ei],ex=exById(id);if(!old||!ex)break;const n=mkEntry(ex.id,old.sets.length,ex.type==='tm'?'20–30 sec':'6–10');n.up=old.name;n.rt=old.rt;n.sets=n.sets.map(x=>({...x,ok:false}));cur().entries[+ei]=n;saveSession(S.date);render(true);break}
   case'swapto':{const[ei,id]=arg.split(':'),old=cur().entries[+ei],ex=exById(id);if(!old||!ex)break;const n=mkEntry(ex.id,old.sets.length,old.target);n.from=old.from||old.name;n.rt=old.rt;n.sets=n.sets.map(x=>({...x,ok:false}));cur().entries[+ei]=n;saveSession(S.date);render(true);break}
   case'tstart':timerStart(+arg.split(':')[0],arg.includes(':')?+arg.split(':')[1]:null);break;
   case'tstop':timerEnd(true);break;
