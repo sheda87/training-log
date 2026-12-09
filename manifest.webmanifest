@@ -1,17 +1,16 @@
 {
-  "name": "Training Log",
-  "short_name": "Training",
-  "description": "Private workout log with progress charts, diary notes and a built-in coach.",
+  "name": "Little Loops",
+  "short_name": "Little Loops",
+  "description": "A cozy crochet companion: stitch counters, how-to guides, a project library and a yarn stash.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#070d17",
-  "theme_color": "#070d17",
+  "background_color": "#efe0c6",
+  "theme_color": "#4a2c1d",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
-    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
