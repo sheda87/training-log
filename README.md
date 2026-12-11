@@ -126,3 +126,15 @@ A fourth plan day for home: jump rope intervals, two 5 lb dumbbells, a bench and
 ## Plateau check and combinable sessions (v30)
 - Plateau check: if an exercise has no new best in its last 3 workouts (best = estimated strength for weights, total reps for bodyweight, longest hold for timed), it shows "Progress has stalled here" with recovery tips and a one-tap "Do one fewer set today". Sources: Bell et al. 2023 (deloading) and the ACSM position stand.
 - Add to any session: every workout, including a finished one and a warm-up flow, now has "+ Add a workout", "+ Warm-up", "+ Core finisher" and "+ Cooldown". Adding reopens the session. Add a workout opens the full category picker; the new exercises are merged in with warm-ups first and cooldowns last, and the title becomes e.g. "Warm-up flow + Lower body".
+
+## Two more machines (v31)
+- Triceps extension (machine) and Lateral raise (machine) are in the Push list with directions and watch-outs.
+
+## Four more machines (v32)
+- Hip abductor, hip adductor and chest fly machines added with directions. Seated leg curl was already in Legs.
+
+## Cable and machine adds (v33)
+- Seated row, biceps curl, seated calf raise machines; cable biceps curl, fly, lateral raise, overhead triceps, pull-through, glute kickback, crunch.
+
+## Cable and machine twins (v34)
+- Swap sheet lists the same move on other equipment first. Suggested sessions rotate in cable versions weekly.
