@@ -138,3 +138,16 @@ A fourth plan day for home: jump rope intervals, two 5 lb dumbbells, a bench and
 
 ## Cable and machine twins (v34)
 - Swap sheet lists the same move on other equipment first. Suggested sessions rotate in cable versions weekly.
+
+## Weighted versions and warm-up harder swaps (v35)
+- Weighted glute bridge and weighted dead bug added. Warm-up and stretch moves never show a stalled message. After 3 complete sessions they offer a harder version to swap in (hollow hold, weighted dead bug, weighted bridge, half split and more).
+
+## Stability and sketches fix (v36)
+- Cards above your sets no longer vanish when you tick a set; the page stays put when it redraws or the keyboard closes; lists keep their place after How to.
+- Moving sketches for machine, cable and cardio exercises. Holds say they are holds.
+
+## 3D how-to models (v37)
+- Shaded mannequin with solid equipment; drag the picture to turn it. Seated machine moves now move in depth.
+
+## Thoracic rotation replaced (v38)
+- Prone Y raise takes its place in warm-ups, plans and swaps. Old logs keep the old name.
