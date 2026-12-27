@@ -151,3 +151,12 @@ A fourth plan day for home: jump rope intervals, two 5 lb dumbbells, a bench and
 
 ## Thoracic rotation replaced (v38)
 - Prone Y raise takes its place in warm-ups, plans and swaps. Old logs keep the old name.
+
+## Neon coast theme and split (v39)
+- Sunset/lagoon colors with original art. The split banner on the opening screen switches between Sunset and Midnight.
+
+## Female lead (v40)
+- One woman leads the banner; tap it to flip Sunset/Midnight. The how-to model is a woman with a ponytail.
+
+## Neon Split (v41)
+Beginner full-body template (squat, press, pull, hinge, swing), 3 days a week. Assisted pull-up progress now counts less assistance as stronger.
