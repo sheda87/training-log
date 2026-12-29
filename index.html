@@ -3,9 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#fff4f1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#150a24" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#14063a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Training Log">
@@ -18,47 +17,24 @@
 <style>
 /* Layout: one phone column, five bottom tabs. Look: gym-floor signage (condensed numerals, chalk-gray ground, one blue). */
 :root{
-  --bg:#fff4f1; --surface:#ffffff; --surface-2:#ffe4e8; --ink:#231033; --ink-2:#584269; --ink-3:#76608a;
-  --line:#f1d2da; --grid:#f7e2e7; --accent:#bc1268; --accent-ink:#ffffff; --accent-soft:#ffe0ef;
-  --good:#08825f; --good-soft:#d8f3ea; --warn:#a85a00; --warn-soft:#fff0d6; --bad:#c4162a;
-  --irid:linear-gradient(110deg,#ffb25c,#ff6f91,#ff5fc0,#b46bff,#45dede,#ffb25c);--irid-glow:rgba(255,80,160,.35);--l1:#ff5fa8;--l2:#8a4bff;
+  color-scheme:dark;
+  --bg:#14063a; --surface:#22104f; --surface-2:#341866; --ink:#fff3fc; --ink-2:#dcc6f5; --ink-3:#ac95d2;
+  --line:#4b2787; --grid:#351b6c; --accent:#ff3d9a; --accent-ink:#1d0326; --accent-soft:#4d1562;
+  --good:#3ee0ff; --good-soft:#0e2b57; --warn:#ffb23e; --warn-soft:#44243f; --bad:#ff7a7a;
+  --irid:linear-gradient(110deg,#ffd23f,#ff8a3d,#ff2e93,#a33cff,#2fc4ff,#ffd23f);--irid-glow:rgba(255,46,147,.45);--l1:#ff2e93;--l2:#7a2cff;
   --display:'Barlow Condensed','Arial Narrow',system-ui,sans-serif; --text:'Barlow',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14'%3E%3Cpath d='M0 7c10 0 10-5 20-5s10 10 20 10 10-10 20-10 10 10 20 10 10-10 20-10 10 5 20 5v7H0z' fill='%23000'/%3E%3C/svg%3E");
-  --rings:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none' stroke='%23ff5fa8' stroke-width='3'%3E%3Ccircle cx='96' cy='60' r='14' opacity='.5'/%3E%3Ccircle cx='96' cy='60' r='30' opacity='.3'/%3E%3Ccircle cx='96' cy='60' r='48' opacity='.18'/%3E%3C/svg%3E");
 }
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#150a24; --surface:#20113a; --surface-2:#2e1a50; --ink:#fff2fb; --ink-2:#d6c0e8; --ink-3:#a78fc0;
-  --line:#43276b; --grid:#321d55; --accent:#ff63b1; --accent-ink:#2b0418; --accent-soft:#44184a;
-  --good:#2ee6a6; --good-soft:#0f2e25; --warn:#ffb020; --warn-soft:#33250c; --bad:#ff7085;
-  --irid-glow:rgba(255,99,177,.45); color-scheme:dark; } }
-:root[data-theme="dark"]{
-  --bg:#150a24; --surface:#20113a; --surface-2:#2e1a50; --ink:#fff2fb; --ink-2:#d6c0e8; --ink-3:#a78fc0;
-  --line:#43276b; --grid:#321d55; --accent:#ff63b1; --accent-ink:#2b0418; --accent-soft:#44184a;
-  --good:#2ee6a6; --good-soft:#0f2e25; --warn:#ffb020; --warn-soft:#33250c; --bad:#ff7085;
-  --irid-glow:rgba(255,99,177,.45); color-scheme:dark; }
-/* split: the night side swaps the hot pink for lagoon teal */
-:root[data-side="night"]{--accent:#00727c;--accent-soft:#d5f3f3;--irid-glow:rgba(0,170,185,.35)}
-@media (prefers-color-scheme: dark){:root[data-side="night"]:not([data-theme="light"]){--accent:#3fe4de;--accent-ink:#03201f;--accent-soft:#103c49;--irid-glow:rgba(63,228,222,.45)}}
-:root[data-side="night"][data-theme="dark"]{--accent:#3fe4de;--accent-ink:#03201f;--accent-soft:#103c49}
-.split{display:block;position:relative;border:0;padding:0;background:none;margin:-28px -16px 4px;width:calc(100% + 32px)}
-.split svg{display:block;width:100%;height:auto}
-.split>b{position:absolute;right:12px;bottom:8px;font:600 14px var(--display);text-transform:uppercase;letter-spacing:.08em;color:#fff;text-shadow:0 1px 6px #1a0730}
-/* Neon coast: sunset pink by day, lagoon teal by night. Original art. */
-body{background-image:radial-gradient(120% 50% at 50% -8%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 62%),repeating-linear-gradient(135deg,color-mix(in srgb,var(--ink) 3.5%,transparent) 0 1px,transparent 1px 7px);background-attachment:fixed}
+.split{margin:-28px -16px 4px;width:calc(100% + 32px)}
+.split img{display:block;width:100%;height:auto}
+/* one look, taken from the banner: indigo night, hot pink, sunset orange, electric blue */
+body{background-image:radial-gradient(120% 45% at 50% -6%,rgba(255,46,147,.22),transparent 65%),radial-gradient(90% 40% at 50% 108%,rgba(47,196,255,.14),transparent 70%);background-attachment:fixed}
 body::before{content:"";position:fixed;inset:0 0 auto 0;height:3px;background:var(--irid);background-size:300% 100%;z-index:20}
 @media (prefers-reduced-motion:no-preference){body::before{animation:irid 8s linear infinite}}
 h1{text-transform:uppercase;letter-spacing:.03em}
-h1::after{content:"";display:block;height:12px;margin-top:6px;max-width:220px;background:var(--irid);background-size:300% 100%;-webkit-mask:var(--wave) repeat-x left/60px 12px;mask:var(--wave) repeat-x left/60px 12px;opacity:.9}
-@media (prefers-reduced-motion:no-preference){h1::after{animation:irid 7s linear infinite}}
+h1::after{content:"";display:block;height:3px;margin-top:8px;max-width:220px;border-radius:3px;background:var(--irid);box-shadow:0 0 12px var(--irid-glow)}
 .landing h1::after{margin-inline:auto}
 .hero{background:var(--irid);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .card{border-top:2px solid var(--accent)}
-.up{background:var(--good-soft) var(--rings) no-repeat right center/auto 100%}
-.heroart{width:calc(100% + 32px);max-width:none;margin:-28px -16px -4px;display:block;pointer-events:none}
-.heroart .w1{animation:wv 9s ease-in-out infinite alternate}.heroart .w2{animation:wv 12s ease-in-out infinite alternate-reverse}.heroart .rp{transform-origin:195px 112px;animation:rp 4.5s ease-out infinite}.heroart .rp:nth-of-type(2){animation-delay:1.5s}.heroart .rp:nth-of-type(3){animation-delay:3s}
-@keyframes wv{from{transform:translateX(-18px)}to{transform:translateX(18px)}}
-@keyframes rp{0%{transform:scale(.4);opacity:.7}100%{transform:scale(1.9);opacity:0}}
-@media (prefers-reduced-motion:reduce){.heroart *{animation:none!important}}
 .av{border-radius:50%;object-fit:cover;flex:none;display:inline-flex}
 .av.ini{align-items:center;justify-content:center;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--l1),var(--l2))}
 .photo-row{display:flex;gap:14px;align-items:center}
@@ -1424,25 +1400,19 @@ const ICON={
 const TABS=[['today','Log'],['progress','Progress'],['skills','Skills'],['diary','Journal'],['coach','Coach'],['me','Me']];
 const CHECK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
-const LINES=[n=>`Build the body you dream about${n}.`,n=>`Earn it${n}. Rep by rep.`,n=>`Go get it${n}. Nobody is coming to do it for you.`,n=>`Strong. Fast. Unstoppable${n}.`,n=>`Sculpt it${n}. One set at a time.`,n=>`Your future physique is watching${n}.`,n=>`Main character energy${n}. Train like it.`,n=>`Flow like water${n}. Strike like steel.`,n=>`Power up${n}. It\u2019s time.`,n=>`Dream big${n}. Lift bigger.`,n=>`Steel in the spine${n}. Water in the stride.`,n=>`Train like the hero of your own story${n}.`,n=>`Today\u2019s reps are tomorrow\u2019s reflection${n}.`,n=>`Hungry for it${n}? Good. Go.`,n=>`Raise the bar${n}. Then raise it again.`,n=>`Discipline beats motivation${n}. Show up.`],
- HYPE=['That is how it is done.','Another brick in the dream physique.','Strong work. Rest well, then go again.','You showed up and you went after it.','Built, not wished for.'];
+const LINES=[n=>`Squat\u2019s up${n}?`,n=>`Glute to see you${n}.`,n=>`Dumbbell yeah${n}!`,n=>`Whey to show up${n}.`,n=>`Abs-olutely ready${n}?`,n=>`Lettuce turnip the reps${n}.`,n=>`Tide for a workout${n}?`,n=>`Shore thing${n}. Let\u2019s lift.`,n=>`You had me at deadlift${n}.`,n=>`Kettle those nerves${n}.`,n=>`Sun\u2019s out, buns out${n}.`,n=>`Sea you at the top set${n}.`,n=>`Plank you for coming${n}.`,n=>`Let\u2019s get this bread, then burn it${n}.`,n=>`No pain, no champagne${n}.`],
+ HYPE=['Glute job!','Whey to go!','That was some weighty work.','Rep-resent! Now go rest.','You squat that done.','Tri-umphant. Triceps included.'];
 let HERO=null,BIGDOG=Math.random()<1/55;
-/* two original leads, one split screen: pick who is training today */
-const SIDES={sun:{name:'Sunset',move:'goblet-squat',sky:['#ffb25c','#ff5fa8','#7b2fb5']},night:{name:'Midnight',move:'goblet-squat',sky:['#45dede','#3b5bd0','#1c0b45']}};
-function side(){try{return localStorage.getItem('training-log-side')==='night'?'night':'sun'}catch(e){return'sun'}}
-document.documentElement.dataset.side=side();
-function sideArt(k){const d=SIDES[k],A=dgGet(d.move),i=0,palm=(x,y,h,f)=>`<g transform="translate(${x} ${y}) scale(${f} 1)" fill="none" stroke="#1a0730" stroke-linecap="round"><path d="M0 0Q6 ${-h/2} 0 ${-h}" stroke-width="4"/><path d="M0 ${-h}q-14 -8 -26 6M0 ${-h}q-8 -16 -24 -12M0 ${-h}q10 -16 26 -10M0 ${-h}q16 -4 22 12M0 ${-h}q0 -14 4 -18" stroke-width="3"/></g>`,
-    orb=k==='sun'?`<circle cx="98" cy="84" r="52" fill="#ffe27a"/>${[92,104,115,125].map((y,n)=>`<rect x="40" y="${y}" width="120" height="${2+n}" fill="#ff6f91"/>`).join('')}`:`<circle cx="100" cy="54" r="26" fill="#e9f6ff"/><circle cx="112" cy="46" r="24" fill="#3a55c4"/>${[[30,30],[58,62],[160,26],[172,82],[44,96]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6" fill="#fff"/>`).join('')}`;
-  return`<svg viewBox="0 0 390 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sk-${k}" x1="0" y1="0" x2="0" y2="1">${d.sky.map((c,n)=>`<stop offset="${n/2}" stop-color="${c}"/>`).join('')}</linearGradient></defs><rect width="390" height="200" fill="url(#sk-${k})"/><g transform="translate(97 0)">${orb}</g>
-    <rect y="138" width="390" height="62" fill="#2a0f4d"/>${[148,160,174].map(y=>`<path d="M0 ${y}h390" stroke="${d.sky[0]}" opacity=".35"/>`).join('')}${palm(34,152,100,1)}${palm(70,146,66,1)}${palm(356,152,100,-1)}${palm(320,146,66,-1)}
-    ${A?`<svg x="97" y="24" width="195" height="156" viewBox="78 4 92 132" class="dgm">${dgDraw(A,i,i,0)}</svg>`:''}</svg>`}
-const heroSplit=()=>{const k=side(),o=k==='sun'?'night':'sun';return`<button class="split" data-act="side:${o}" aria-label="Switch to the ${SIDES[o].name} look">${sideArt(k)}<b>${SIDES[k].name} · tap to switch</b></button>`};
+/* new greeting and a fresh Big Dog roll each time you come back to the opening screen */
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.loaded&&!S.entered){HERO=null;BIGDOG=Math.random()<1/55;render(true)}});
+/* beach banner: Sam's own image, made in Canva */
+const heroBanner=()=>`<div class="split"><img src="banner.jpg" width="1290" height="645" alt="A dumbbell in the sand on a neon sunset beach with a palm tree"></div>`;
 const LOGO='<svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--l1)"/><stop offset="1" style="stop-color:var(--l2)"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#lg)"/><g fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round"><path d="M176 170v172M336 170v172M118 204v104M394 204v104M176 256h160"/></g></svg>';
 function viewLanding(){const p=S.profile,n=p&&p.name?`, ${BIGDOG?'Big Dog':p.name}`:'',h=new Date().getHours();const lines=LINES;if(HERO==null)HERO=Math.floor(Math.random()*lines.length);
-  if(!p)return `<section class="landing">${heroSplit()}<div class="logo">${LOGO}</div><p class="eyebrow">Welcome</p><h1 class="hero">Let\u2019s build your log.</h1><p class="upnext">Set up takes a minute. Everything stays on this device.</p><button class="btn big" data-act="enter">Get started</button></section>`;
+  if(!p)return `<section class="landing">${heroBanner()}<div class="logo">${LOGO}</div><p class="eyebrow">Welcome</p><h1 class="hero">Let\u2019s build your log.</h1><p class="upnext">Set up takes a minute. Everything stays on this device.</p><button class="btn big" data-act="enter">Get started</button></section>`;
   const t=today(),ws=monday(t),act=[...Array(7)].filter((_,i)=>isActive(S.sessions[addDays(ws,i)])).length,tot=sessDates().filter(d=>isActive(S.sessions[d])).length,rec=nextPlan();
   const eyebrow=(h<5?'Late night grind':h<12?'Rise and train':h<17?'Midday power':'Evening session')+n;
-  return `<section class="landing">${heroSplit()}<div class="logo">${LOGO}</div>${p.photo?`<div>${avatarHTML(p.photo,p.name,64)}</div>`:''}<p class="eyebrow">${esc(eyebrow)}</p><h1 class="hero">${esc(lines[HERO](n))}</h1>
+  return `<section class="landing">${heroBanner()}<div class="logo">${LOGO}</div>${p.photo?`<div>${avatarHTML(p.photo,p.name,64)}</div>`:''}<p class="eyebrow">${esc(eyebrow)}</p><h1 class="hero">${esc(lines[HERO](n))}</h1>
    <div class="landstats"><div><b>${act}/${p.target||3}</b><span>active days this week</span></div><div><b>${tot}</b><span>workouts logged</span></div></div>
    <p class="upnext">${isActive(S.sessions[t])?'Logged today. Nice work.':`Up next: <b>Day ${rec} \u00b7 ${esc(PLAN[rec].name)}</b>`}</p>
    <button class="btn big" data-act="enter">Let\u2019s go</button></section>`}
@@ -1886,7 +1856,6 @@ document.addEventListener('click',async ev=>{
   case'dgtoggle':DGA.paused=!DGA.paused;el.textContent=DGA.paused?'Play':'Pause';el.setAttribute('aria-pressed',String(DGA.paused));break;
   case'automob':S.profile.autoWarm=!S.profile.autoWarm;saveApp();render(true);break;
   case'goal':{const n=+arg;$('#pf-target').value=n;el.parentNode.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c===el)));if(S.profile){S.profile.target=n;saveApp()}break}
-  case'side':try{localStorage.setItem('training-log-side',arg)}catch(e){}document.documentElement.dataset.side=arg;render(true);break;
   case'noup':S.sugDis[`u:${arg}`]=Date.now();saveApp();render(true);break;
   case'nowarm':S.sugDis[`w:${arg}`]=Date.now();saveApp();render(true);break;
   case'deload':{const en=cur().entries[+arg];if(en&&en.sets.length>=3&&!okSets(en).length){en.sets.pop();saveSession(S.date);render(true)}break}

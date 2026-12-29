@@ -160,3 +160,12 @@ A fourth plan day for home: jump rope intervals, two 5 lb dumbbells, a bench and
 
 ## Neon Split (v41)
 Beginner full-body template (squat, press, pull, hinge, swing), 3 days a week. Assisted pull-up progress now counts less assistance as stronger.
+
+## Beach banner (v42)
+Sunset / midnight beach with a dumbbell in the sand. No people.
+
+## Photo banner (v43)
+banner.jpg (made in Canva) is the landing banner. Upload it along with the other files.
+
+## One neon theme (v44)
+Dark only, with colors from the banner. Pun greetings and finish messages; Big Dog shows about 1 in 55 opens.
