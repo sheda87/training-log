@@ -169,3 +169,6 @@ banner.jpg (made in Canva) is the landing banner. Upload it along with the other
 
 ## One neon theme (v44)
 Dark only, with colors from the banner. Pun greetings and finish messages; Big Dog shows about 1 in 55 opens.
+
+## Back extension and Roman chair (v45)
+Back extension machine plus Roman chair back extension, glute extension, weighted extension, hold and side bend.

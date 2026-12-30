@@ -328,6 +328,12 @@ const LIB=[
 ['hip-thrust','Hip thrust','Hinge & glutes','wr','Machine or bench','','glute-bridge,db-rdl'],
 ['glute-bridge','Glute bridge','Hinge & glutes','br','Bodyweight','','hip-thrust,db-rdl'],
 ['weighted-glute-bridge','Weighted glute bridge','Hinge & glutes','wr','Dumbbells','','glute-bridge,hip-thrust'],
+['back-extension-machine','Back extension (machine)','Hinge & glutes','wr','Machine','','roman-back-extension,superman,bird-dog'],
+['roman-back-extension','Roman chair back extension','Hinge & glutes','br','Roman chair','','back-extension-machine,superman,glute-bridge'],
+['roman-glute-extension','Roman chair glute extension','Hinge & glutes','br','Roman chair','','roman-back-extension,glute-bridge,hip-thrust'],
+['weighted-roman-extension','Weighted Roman chair extension','Hinge & glutes','wr','Roman chair','','back-extension-machine,roman-back-extension,db-rdl'],
+['roman-hold','Roman chair hold','Hinge & glutes','tm','Roman chair','','superman,plank'],
+['roman-side-bend','Roman chair side bend','Core','br','Roman chair','','side-plank,pallof-press'],
 ['superman','Superman hold','Hinge & glutes','br','Mat','','glute-bridge,bird-dog'],
 ['chest-press-machine','Chest press (machine)','Push','wr','Machine','es','pec-deck,lateral-raise'],
 ['db-bench','Dumbbell bench press','Push','wr','Dumbbells','es','pec-deck,chest-press-machine'],
@@ -474,6 +480,12 @@ const GUIDE={
 'reverse-lunge':['quads,glutes','hamstrings,adductors,abs',"Stand tall with your feet together and your hands on your hips or in front of your chest.|Step one foot straight back about one long stride, landing on the ball of that foot.|Bend both knees and lower your back knee toward the floor until both knees are about 90 degrees. Your front heel stays flat.|Push through your front foot to bring the back foot forward and stand tall. Finish all reps on one leg, then switch.","Keep your front knee over your ankle, not far past your toes.|Keep your chest up and your hips square to the front.|Hold a wall or chair with one hand if you wobble.|Take a shorter step or skip the knee-bend depth if your front knee hurts."],
 'wall-sit':['quads,glutes','calves,abs',"Stand with your back flat against a wall and your feet about two foot-lengths in front of you.|Slide your back down the wall until your knees are bent about 90 degrees and your thighs are close to level with the floor.|Rest your hands on your thighs, not on your knees. Keep your back flat on the wall and your heels flat.|Hold for the time on the timer, breathing steadily. Press up the wall to stand.","Do not let your knees drift past your toes. Walk your feet out farther if they do.|Do not push your hands on your thighs to hold yourself up.|Stop and stand if your knees hurt or you feel dizzy.|Start with 15 to 20 seconds and add 5 seconds each week."],
 'bw-calf-raise':['calves','',"Stand tall with your feet hip width apart. Rest a hand on a wall or counter for balance.|Press through the balls of your feet and lift your heels as high as you can.|Pause for one second at the top.|Lower your heels slowly over about 3 seconds.","Do not roll to the outsides of your feet. Keep your weight over the big toe.|Go slowly on the way down. That part builds the strength.|Hold light support only. Do not lean on the wall.|Stand on a stair edge with your heels hanging off for a harder version."],
+'back-extension-machine':['lower-back','glutes,hamstrings',"Sit with the roller across your upper back, hips against the seat back and feet on the platform. Buckle the belt if there is one. Start light.|Cross your arms or hold the handles and brace your abs.|Press back slowly until your body is in a comfortable straight line.|Pause, then return slowly. Do not let the stack drop.","Stop at straight. Do not arch far back.|Move slowly. No swinging or jerking.|Skip it and ask a professional if it causes back pain."],
+'roman-back-extension':['lower-back,glutes','hamstrings',"Set the pad just below the crease of your hips so you can fold forward freely. Hook your ankles under the rollers, feet flat on the plate.|Cross your arms on your chest and start with your body in one straight line.|Lower your upper body slowly by folding at the hips, back flat.|Squeeze your glutes to come back up to the straight line.","Stop when you are in line with your legs. Do not swing higher.|Lower as far as you can keep your back flat.|Stand up slowly if you feel light-headed."],
+'roman-glute-extension':['glutes','hamstrings,lower-back',"Set the pad just below the crease of your hips so you can fold forward freely. Hook your ankles under the rollers, feet flat on the plate.|Turn your toes out a little, tuck your chin and gently round your upper back.|Lower slowly by folding at the hips.|Drive your hips into the pad and squeeze your glutes to rise. Stop when your hips are straight.","Let the glutes do the lifting, not your lower back.|Keep the rounding gentle and the same all the way through.|Stop if your lower back aches."],
+'weighted-roman-extension':['glutes,lower-back','hamstrings',"Set the pad just below the crease of your hips so you can fold forward freely. Hook your ankles under the rollers, feet flat on the plate.|Hug a light plate or dumbbell to your chest.|Lower slowly by folding at the hips.|Squeeze your glutes to come up to a straight line, then pause.","Earn the weight: do 12 easy bodyweight reps first.|Keep the weight tight against your chest.|Stop when you are in line with your legs."],
+'roman-hold':['lower-back,glutes','hamstrings,abs',"Set the pad just below the crease of your hips so you can fold forward freely. Hook your ankles under the rollers, feet flat on the plate.|Cross your arms on your chest and lift to a straight line.|Squeeze your glutes, brace your abs and keep looking down.|Hold while breathing, then stand up carefully.","Do not arch above the straight line.|End the hold when your form slips.|Stop if you feel back pain."],
+'roman-side-bend':['obliques','abs,lower-back',"Lie sideways on the chair with your hip on the pad and both feet locked under the rollers, top foot in front.|Cross your arms on your chest, body in one straight line.|Lower your upper body sideways slowly, a short way at first.|Pull back up with your side muscles to the straight line. Finish your reps, then switch sides.","Move only sideways. Do not twist.|Keep the range small until it feels steady.|Hold the chair with one hand for balance if you need it."],
 'superman':['lower-back,glutes','hamstrings,traps',"Lie face down on a mat with your arms stretched out in front of you and your legs straight. Rest your forehead on the mat.|Keep your neck long and look at the floor. Squeeze your glutes.|Lift your arms, chest and legs a few inches off the floor at the same time.|Hold for 2 seconds, then lower slowly. Repeat.","Lift only as high as feels comfortable. A small lift is enough.|Do not crank your head back to look forward.|Do not use jerky swings to get up. Move slowly.|If your lower back pinches, lift just the arms or just the legs."],
 'bench-dip':['triceps','chest,delts-front',"Sit on the edge of a sturdy bench or chair and put your hands next to your hips, fingers pointing forward.|Walk your feet out and slide your hips off the front so your weight is on your hands. Keep your legs bent for easier, or straight for harder.|Bend your elbows straight back and lower your hips until your elbows are about 90 degrees.|Press through your palms to straighten your arms.","Keep your hips close to the bench. Do not drift far away from it.|Keep your elbows pointing straight back, not out to the sides.|Do not let your shoulders roll forward or sink toward your ears. Stop at 90 degrees.|Make sure the bench is stable. Put it against a wall. Skip this one if your shoulders or elbows hurt."],
 'bulgarian-split-squat':['quads,glutes','hamstrings,adductors,abs',"Stand about two steps in front of a bench, facing away from it. Rest the top of your back foot on the bench.|Keep your front foot flat and your chest tall. Hold on to something for balance at first.|Bend both knees and lower straight down until your front thigh is about parallel to the floor.|Push through your front heel to stand. Finish your reps, then switch legs.","If your front knee runs far past your toes, step the front foot farther forward.|Do not lean far forward or let your front knee cave in.|Use a low bench and no weight until it feels steady."],
@@ -610,7 +622,12 @@ function dgBody3(s){const p=s.p,v=(x,y,z)=>[x,y,z];
   const leg=(g,side)=>{const hip=v(0,0,side*5);
     if(p.seat){const sp=dr(p.sp==null?4:p.sp),K=v(27*Math.cos(sp),1,side*(5+27*Math.sin(sp))),A=v(K[0]+1,K[1]+28,K[2]+side*2);return{hip,K,A,T:v(A[0]+7,A[1],A[2])}}
     const a=g.A,hp=g.hp,K=v(1,(a[1]+hp[1])/2,(a[0]+hp[0])/2);return{hip,K,A:v(0,a[1],a[0]),T:v(7,a[1],a[0])}};
-  return{H:v(0,0,0),Sh:v(0,-34,0),Hd:turn(v(2,-46,0)),legs:[leg(s.lr,1),leg(s.ll,-1)],arms:[arm(s.R,1),arm(s.L,-1)],hipA:[v(0,0,5.8),v(0,0,-5.8)],shA:[turn(v(0,-34,7.6)),turn(v(0,-34,-7.6))]}}
+  const B={H:v(0,0,0),Sh:v(0,-34,0),Hd:turn(v(2,-46,0)),legs:[leg(s.lr,1),leg(s.ll,-1)],arms:[arm(s.R,1),arm(s.L,-1)],hipA:[v(0,0,5.8),v(0,0,-5.8)],shA:[turn(v(0,-34,7.6)),turn(v(0,-34,-7.6))]};
+  if(p.roll!=null){const spin=(q,a)=>{const c=Math.cos(dr(a)),n=Math.sin(dr(a));return v(q[0],q[1]*c+q[2]*n,q[2]*c-q[1]*n)},
+      low=q=>spin(q,p.roll),up=q=>spin(q,p.roll-p.lean),foot=Math.max(...B.legs.map(L=>low(L.A)[1])),dy=s.Gl-9-foot,
+      mv=(f)=>q=>{const r=f(q);return v(r[0],r[1]+dy,r[2])},L=mv(low),U=mv(up),arms=a=>a&&{S:U(a.S),E:U(a.E),W:U(a.W)};
+    return{H:L(B.H),Sh:U(B.Sh),Hd:U(B.Hd),legs:B.legs.map(g=>({hip:L(g.hip),K:L(g.K),A:L(g.A),T:L(g.T)})),arms:B.arms.map(arms),hipA:B.hipA.map(L),shA:B.shA.map(U)}}
+  return B}
 function dgFrame(s,tf,sc,ox,label){
   const p=s.p,f=v=>v.toFixed(1),B=dgBody3(s),yaw=dr(dgYaw(s)),cy=Math.cos(yaw),sy=Math.sin(yaw),gl=s.Gl;
   const cx=s.front?0:(Math.min(s.H[0],s.Sh[0],s.n.A[0])+Math.max(s.H[0],s.Sh[0],s.n.A[0]))/2;
@@ -657,6 +674,16 @@ function dgFrame(s,tf,sc,ox,label){
     else if(k==='bench'||k==='step'){const top=s.Gl-e[3];box(e[1],e[1]+e[2],top,k==='step'?e[3]:4,k==='step'?11:8)}
     else if(k==='benchAt'&&s.a1){const a=e[1]==='w2'&&s.a2?s.a2.W:s.a1.W;box(a[0]+e[2],a[0]+e[2]+e[3],a[1]+3,4,9)}
     else if(k==='back'){const x=e[1],bot=s.Gl-e[3],top=bot-e[2];back.push([-49,poly([[x,bot,8],[x,top,8],[x,top,-8],[x,bot,-8]],'pad3 d1')+line([x,bot,0],[x,gl,0],'leg3',2.4)])}
+    else if(k==='roman'){const L=B.legs[0],h=[B.H[0]+(L.K[0]-B.H[0])*.22+5,B.H[1]+(L.K[1]-B.H[1])*.22+6,0],a=L.A;
+      back.push([-52,line([h[0],h[1],0],[h[0]+4,gl,0],'leg3',3.2)+line([a[0]-4,gl,0],[h[0]+14,gl,0],'leg3',3.2)+line([a[0]+3,a[1]+5,0],[h[0],h[1],0],'leg3',2.6)+line([a[0],a[1],0],[a[0]-2,gl,0],'leg3',2.6)]);
+      solid([[[h[0],h[1],-8],4],[[h[0],h[1],8],4]],'pad3',-1);solid([[[a[0]-3,a[1]-3,-8],2.8],[[a[0]-3,a[1]-3,8],2.8]],'pad3',.9)}
+    else if(k==='romanS'){const A=[0,1,2].map(i=>(B.legs[0].A[i]+B.legs[1].A[i])/2),u=[0,A[1]-B.H[1],A[2]-B.H[2]],d=Math.hypot(u[1],u[2])||1,
+        n=[0,Math.abs(u[2])/d,-u[1]/d*Math.sign(u[2])],h=[0,B.H[1]+u[1]*.04+n[1]*9,B.H[2]+u[2]*.04+n[2]*9];
+      back.push([-52,line(h,[0,gl,h[2]],'leg3',3.2)+line([0,gl,h[2]],[0,gl,A[2]],'leg3',3.2)+line([0,A[1]+4,A[2]],h,'leg3',2.6)+line([0,A[1]+4,A[2]],[0,gl,A[2]],'leg3',2.6)]);
+      solid([[[-8,h[1],h[2]],4],[[8,h[1],h[2]],4]],'pad3',-1);solid([[[-7,A[1]-5,A[2]],2.8],[[7,A[1]-5,A[2]],2.8]],'pad3',.9)}
+    else if(k==='seat'){box(B.H[0]-11,B.H[0]+10,B.H[1]+4,4,10)}
+    else if(k==='padS'){const c=[B.H[0]+(B.Sh[0]-B.H[0])*.85,B.H[1]+(B.Sh[1]-B.H[1])*.85,0],ux=B.Sh[0]-B.H[0],uy=B.Sh[1]-B.H[1],d=Math.hypot(ux,uy)||1,q=[c[0]+uy/d*8,c[1]-ux/d*8,0];
+      solid([[[q[0],q[1],-9],3.6],[[q[0],q[1],9],3.6]],'pad3',.2);back.push([-49,line([B.H[0]-9,gl,0],[q[0],q[1],0],'leg3',2.6)])}
     else if(k==='wall'||(k==='wallAt'&&s.a1)){const x=k==='wall'?e[1]:s.a1.W[0]+e[2];back.push([-80,poly([[x,gl,16],[x,gl-92,16],[x,gl-92,-16],[x,gl,-16]],'wall3')])}
     else if(k==='hbarAt'&&s.a1){const a=s.a1.W;for(const z of[-19,19])back.push([-60,line([a[0],gl,z],[a[0],a[1]-4,z],'leg3',2.4)]);parts.push([dep([a[0],a[1],0])-.2,line([a[0],a[1],19],[a[0],a[1],-19],'bar3',2.6)])}
     else if(k==='cable'){const fr=s.front,zs=fr?e[1]:0,an=fr?[0,e[2],zs]:[e[1],e[2],0];
@@ -691,7 +718,7 @@ function diagramHTML(id){const D=POSE[id];if(!D)return'';
   const alt=`${exById(id).name} diagram: ${fr.map(F=>F.lab).join(', then ')}`;
   return `<figure class="dgm"><svg viewBox="0 0 ${TW} 146" role="img" aria-label="${esc(alt)}">${g}</svg><figcaption class="note">Start and end positions. The written steps below have the details.</figcaption></figure>`}
 /* ---------- animated diagrams ---------- */
-const NOANIM=new Set(['arm-circles','ninety-ninety']),DANCH={'bw-calf-raise':'T','calf-raise':'T','bench-dip':'H','incline-pushup':'W','calf-stretch':'W','wall-pushup':'W','box-pistol-squat':'A','pullup':'W','negative-pullup':'W','hanging-knee-raise':'W','hanging-leg-raise':'W'},
+const NOANIM=new Set(['arm-circles','ninety-ninety']),DANCH={'roman-back-extension':'A','roman-glute-extension':'A','weighted-roman-extension':'A','bw-calf-raise':'T','calf-raise':'T','bench-dip':'H','incline-pushup':'W','calf-stretch':'W','wall-pushup':'W','box-pistol-squat':'A','pullup':'W','negative-pullup':'W','hanging-knee-raise':'W','hanging-leg-raise':'W'},
   DCH=[['H','Sh'],['Sh','Hd'],['H','K'],['K','A'],['A','T'],['H','fK'],['fK','fA'],['fA','fT'],['Sh','E'],['E','W'],['Sh','E2'],['E2','W2']];
 function dgNamed(s){const P={H:s.H,Sh:s.Sh,Hd:s.Hd,K:s.n.K,A:s.n.A,T:s.n.T};
   if(s.far){P.fK=s.far.K;P.fA=s.far.A;P.fT=s.far.T}if(s.a1){P.E=s.a1.E;P.W=s.a1.W}if(s.a2){P.E2=s.a2.E;P.W2=s.a2.W}return P}
@@ -837,6 +864,12 @@ const POSE={
 'reverse-lunge':[['1 Stand tall',{th:2,sh:0,th2:-2,gl:1,gs:-1,f2:90,ua:10,fa:100}],['2 Step back, lower the back knee',{t:4,th:85,sh:-5,th2:-15,gl:1,gs:-1,f2:45,ua:10,fa:100}]],
 'wall-sit':[['1 Back flat on the wall',{ua:0,fa:0,eq:[['wall',-8]]}],['2 Slide down, thighs near level',{th:88,sh:0,f:90,hand:['hip',20,-3],eq:[['wall',-8]]}]],
 'bw-calf-raise':[['1 Feet flat, hand on a wall',{hand:['sh',16,10],eq:[['wallAt','w',4]]}],['2 Rise onto the balls of your feet',{f:12,hand:['sh',16,10],eq:[['wallAt','w',4]]}]],
+'back-extension-machine':two('1 Lean forward to start',{t:42,th:90,sh:0,ua:25,fa:150,eq:[['seat'],['padS']]},'2 Press back to straight',{t:-12,th:90,sh:0,ua:-5,fa:135,eq:[['seat'],['padS']]}),
+'roman-back-extension':two('1 One straight line',{t:45,th:-42,sh:-42,f:80,ua:5,fa:140,eq:[['roman']]},'2 Fold at the hips',{t:130,th:-42,sh:-42,f:80,ua:35,fa:170,eq:[['roman']]}),
+'roman-glute-extension':two('1 Glutes tight, hips straight',{t:48,th:-42,sh:-42,f:80,ua:5,fa:140,eq:[['roman']]},'2 Fold, upper back soft',{t:128,bow:5,th:-42,sh:-42,f:80,ua:35,fa:170,eq:[['roman']]}),
+'weighted-roman-extension':two('1 Weight hugged to chest',{t:45,th:-42,sh:-42,f:80,ua:15,fa:150,eq:[['roman'],['db']]},'2 Fold at the hips',{t:130,th:-42,sh:-42,f:80,ua:45,fa:185,eq:[['roman'],['db']]}),
+'roman-hold':[['1 Hold the straight line',{t:45,th:-42,sh:-42,f:80,ua:5,fa:140,eq:[['roman']]}]],
+'roman-side-bend':two('1 Side on the pad, straight',{v:'f',ua:10,fa:-120,hz:80,bend:120,roll:45,lean:0,eq:[['romanS']]},'2 Bend down sideways',{v:'f',ua:10,fa:-120,hz:80,bend:120,roll:45,lean:-40,eq:[['romanS']]}),
 'superman':[['1 Face down, arms long',{t:88,th:-88,sh:-88,f:-90,ua:90,fa:90}],['2 Lift arms, chest and legs',{t:76,th:-98,sh:-100,f:-90,ua:104,fa:104}]],
 'bench-dip':[['1 Arms straight, hips off the bench',{th:60,sh:60,f:20,hand:['g',-9,24],eq:[['bench',-40,34,24]]}],['2 Elbows back to 90 degrees',{th:78,sh:78,f:20,hand:['g',-9,24],eq:[['bench',-40,34,24]]}]],
 'bulgarian-split-squat':[['1 Back foot on the bench',{th:0,sh:0,th2:-45,sh2:-64,f2:-90,eq:[['bench',-60,30,24]]}],['2 Lower straight down',{t:8,th:85,sh:-5,th2:-10,sh2:-139.5,f2:-90,eq:[['bench',-38,30,24]]}]],
@@ -927,7 +960,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeo
 /* ---------- session logic ---------- */
 function pickAlt(ex){for(const id of ex.alts||[]){const a=exById(id);if(a&&!conflict(a))return a}
   return exAll().find(e=>e.id!==ex.id&&e.group===ex.group&&!conflict(e))||null}
-const TWIN_SETS=[['pec-deck','chest-fly-machine','cable-fly'],['lateral-raise-machine','cable-lateral-raise','lateral-raise'],['triceps-pushdown','triceps-extension-machine','cable-overhead-triceps'],['seated-cable-row','row-machine'],['biceps-curl-machine','cable-biceps-curl','biceps-curl'],['ab-crunch-machine','cable-crunch'],['calf-raise','seated-calf-raise-machine']];
+const TWIN_SETS=[['pec-deck','chest-fly-machine','cable-fly'],['lateral-raise-machine','cable-lateral-raise','lateral-raise'],['triceps-pushdown','triceps-extension-machine','cable-overhead-triceps'],['seated-cable-row','row-machine'],['biceps-curl-machine','cable-biceps-curl','biceps-curl'],['back-extension-machine','weighted-roman-extension'],['ab-crunch-machine','cable-crunch'],['calf-raise','seated-calf-raise-machine']];
 function twinsOf(id){return TWIN_SETS.filter(t=>t.includes(id)).flatMap(t=>t.filter(x=>x!==id))}
 function sugWk(){return Math.floor(new Date(today()+'T12:00:00').getTime()/6048e5)}
 function mixCables(ids){const used=new Set(ids),wk=sugWk();
@@ -1466,7 +1499,7 @@ function viewToday(){
     <textarea id="snote" data-b="snote" placeholder="Notes: what felt strong, what to change next time" aria-label="Workout notes">${esc(ses.note||'')}</textarea></div>
     <button class="link bad" data-act="delsession">${S.confirmDel?'Tap again to delete this workout':'Delete this workout'}</button>`}
 
-const HARDER={'wall-pushup':'incline-pushup','incline-pushup':'knee-pushup','knee-pushup':'pushup','bw-squat':'reverse-lunge','reverse-lunge':'bulgarian-split-squat','glute-bridge':'weighted-glute-bridge','weighted-glute-bridge':'hip-thrust','bird-dog':'dead-bug','dead-bug':'hollow-hold','hamstring-stretch':'half-split-stretch','half-split-stretch':'front-split-hold','figure-four':'pigeon-stretch','hip-flexor-stretch':'front-split-hold'},
+const HARDER={'roman-back-extension':'weighted-roman-extension','wall-pushup':'incline-pushup','incline-pushup':'knee-pushup','knee-pushup':'pushup','bw-squat':'reverse-lunge','reverse-lunge':'bulgarian-split-squat','glute-bridge':'weighted-glute-bridge','weighted-glute-bridge':'hip-thrust','bird-dog':'dead-bug','dead-bug':'hollow-hold','hamstring-stretch':'half-split-stretch','half-split-stretch':'front-split-hold','figure-four':'pigeon-stretch','hip-flexor-stretch':'front-split-hold'},
   HARDER2={'glute-bridge':'hip-thrust','dead-bug':'weighted-dead-bug','bird-dog':'weighted-dead-bug','hollow-hold':'weighted-dead-bug'};
 const tgtHi=t=>{const m=(t||'').match(/(\d+)\D+(\d+)/)||(t||'').match(/(\d+)/);return m?+(m[2]||m[1]):0};
 const SMALL_MUSCLE=new Set(['biceps','triceps','delts-side','delts-rear','forearms','calves','abs','obliques']);
